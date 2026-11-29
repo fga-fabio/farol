@@ -2,6 +2,11 @@
 
 Portal de acesso rápido do time de vendas.
 
+## Acesso
+- Senha geral do Farol: validada no servidor (`middleware.js` + `api/login.js`). Sessão de 12 horas.
+  Para trocar sem mexer no código, cadastre `FAROL_SENHA` em Vercel > Settings > Environment Variables.
+- A pasta `public/rede/` fica liberada sem senha, para o cliente abrir os PDFs enviados pelo WhatsApp.
+
 ## Seções
 - Sistemas, Rede, Base do Conhecimento e Vídeos: acesso livre.
 - Gestão: protegida por senha validada no servidor (os links não ficam no código público).
