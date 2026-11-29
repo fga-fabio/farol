@@ -2,7 +2,7 @@
 //  FAROL - CADASTRO DE LINKS
 //  Para incluir, remover ou alterar um acesso, edite somente este arquivo.
 //  Tipos de secao: 'links' (padrao) ou 'videos'.
-//  Item: { titulo, url, nota (opcional) }
+//  Item: { titulo, url, nota (opcional) }  |  PDF: { titulo, arquivo, nota }
 //  Obs.: os links da area de GESTAO ficam em api/gestao.js (protegidos por senha).
 // =====================================================================
 
@@ -25,6 +25,7 @@ window.FAROL_SECOES = [
     links: [
       { titulo: 'Rede Saúde', url: 'https://rede-six.vercel.app/' },
       { titulo: 'Rede Odonto', url: 'https://redecredenciada-odonto.netlify.app/' },
+      { titulo: 'Resumo Rede Própria SP', arquivo: '/rede/resumo-rede-propria-sp.pdf', nota: 'PDF · vigência 01/06/2026' },
     ],
   },
   {
