@@ -6,6 +6,8 @@
   Isso guarda o trabalho no GitHub, mas NÃO publica no site.
 - A branch `main` é a produção: a Vercel publica automaticamente tudo o que entra nela.
 - Só publicar quando o responsável disser **"atualizar"**. Nesse momento:
+  0. Atualizar o selo de versão das páginas alteradas (ex.: `VERSAO` em `public/vencimento.html`:
+     número da versão + data e hora de Brasília da publicação) e commitar na `desenvolvimento`.
   1. `git checkout main && git merge --ff-only desenvolvimento` (ou merge normal se necessário)
   2. `git push origin main`
   3. Voltar para `desenvolvimento` e confirmar o deploy (status do commit no GitHub e teste no site).

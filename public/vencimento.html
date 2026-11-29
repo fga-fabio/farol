@@ -58,11 +58,15 @@
   .linha b{font-weight:600; text-align:right;}
   .linha.destaque b{color:var(--green); font-size:15px;}
   .linha.limite b{color:var(--orange); font-size:15px;}
-  .copiar{align-self:flex-end; display:flex; align-items:center; gap:6px; padding:6px 10px; border:none; border-radius:6px; background:transparent;
-    color:var(--ink-soft); font-size:11.5px; cursor:pointer; opacity:.75;}
-  .copiar:hover, .copiar:focus-visible{opacity:1; background:var(--blue-soft); color:var(--blue-deep);}
-  .copiar.ok{opacity:1; color:var(--green); background:var(--green-soft);}
-
+  .filtro{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin-bottom:14px;}
+  .filtro-label{font-size:12px; font-weight:600; color:var(--ink-soft); letter-spacing:.02em;}
+  .chips{display:flex; flex-wrap:wrap; gap:6px;}
+  .chip{padding:7px 12px; border:1.5px solid var(--line); background:#fff; border-radius:999px; font-size:12.5px; font-weight:600; color:var(--ink); cursor:pointer;}
+  .chip:hover{border-color:#B9C7DA;}
+  .chip[aria-pressed="true"]{border-color:var(--orange); background:var(--orange-soft); color:#B54C00;}
+  .chip:focus-visible{outline:2px solid var(--blue); outline-offset:2px;}
+  .rodape-versao{display:flex; justify-content:flex-end; margin-top:18px;}
+  .versao{font-size:11px; color:#7A8799; background:#EEF1F5; border:1px solid #E2E7EE; border-radius:6px; padding:5px 10px;}
   .regras{margin-top:22px; display:grid; grid-template-columns:1fr 1fr; gap:14px;}
   .box{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px;}
   .box b.t{display:block; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:8px;}
@@ -74,9 +78,6 @@
   td{padding:5px 0; border-bottom:1px solid #F0F3F8;}
   tr:last-child td{border-bottom:none;}
 
-  .toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px); background:var(--ink); color:#fff; font-size:13px;
-    padding:10px 16px; border-radius:8px; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:100;}
-  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
 
   @media (prefers-reduced-motion: reduce){ .opcao{animation:none; opacity:1; transform:none;} }
   @media (max-width:900px){ .grid{grid-template-columns:1fr 1fr;} .regras{grid-template-columns:1fr;} }
@@ -99,13 +100,17 @@
 <main class="wrap">
   <div class="topo">
     <div>
-      <h2>Opções disponíveis</h2>
-      <p id="resumo"></p>
+      <h2>Vencimentos disponíveis</h2>
     </div>
-    <label class="data-ref">Simular a partir de
-      <input type="date" id="dataBase" aria-label="Data da simulação">
+    <label class="data-ref">Simular data de contratação
+      <input type="date" id="dataBase" aria-label="Simular data de contratação">
       <button type="button" id="btnHoje">Hoje</button>
     </label>
+  </div>
+
+  <div class="filtro" role="group" aria-labelledby="lblFiltro">
+    <span class="filtro-label" id="lblFiltro">Vencimento Disponível</span>
+    <div class="chips" id="filtro"></div>
   </div>
 
   <div class="grid" id="opcoes"></div>
@@ -123,14 +128,15 @@
     <div class="box">
       <b class="t">Tabela de vencimento</b>
       <table>
-        <thead><tr><th>Data limite de contratação</th><th>Vigência entre</th><th>Novo vencimento</th></tr></thead>
+        <thead><tr><th>Data limite de contratação</th><th>Vigência entre</th><th>Vencimento</th></tr></thead>
         <tbody id="tabela"></tbody>
       </table>
     </div>
   </div>
+
+  <div class="rodape-versao"><span class="versao" id="versao"></span></div>
 </main>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
@@ -144,6 +150,9 @@
     { contratacao:'21 a 26', de:26, ate:31, venc:30 },
   ];
   var PRAZO_VIGENCIA = 5, TOTAL = 6;
+  // Versao desta pagina: atualizar a cada publicacao ("atualizar")
+  var VERSAO = { numero:'1.3', publicada:'29/11/2026 20:31' };
+  var filtro = 'todos';
 
   var $ = function(id){ return document.getElementById(id); };
   var pad = function(n){ return (n < 10 ? '0' : '') + n; };
@@ -170,17 +179,16 @@
     return { minimo:minimo, lista:lista };
   }
 
-  var SVG_COPIAR = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
-
-  function textoCliente(o){
-    return 'Contratação até: ' + dataBR(o.limite) + '\nVigência: ' + dataBR(o.vigencia) + '\nVencimento: ' + dataBR(o.vencimento);
-  }
-
   function render(){
     var base = $('dataBase').value ? new Date($('dataBase').value + 'T00:00:00') : hoje();
     var r = calcular(base);
-    $('resumo').innerHTML = 'Base <b>' + dataBR(base) + '</b> · vigência mínima (D+5): <b>' + dataBR(r.minimo) + '</b>';
+    if (filtro !== 'todos' && !r.lista.some(function(o){ return String(o.venc) === filtro; })) filtro = 'todos';
+    $('filtro').innerHTML = '<button type="button" class="chip" data-venc="todos" aria-pressed="' + (filtro === 'todos') + '">Todos</button>' +
+      r.lista.map(function(o){
+        return '<button type="button" class="chip" data-venc="' + o.venc + '" aria-pressed="' + (filtro === String(o.venc)) + '">' + dataBR(o.vencimento).slice(0, 5) + '</button>';
+      }).join('');
     $('opcoes').innerHTML = r.lista.map(function(o, i){
+      if (filtro !== 'todos' && String(o.venc) !== filtro) return '';
       return '<article class="opcao' + (i === 0 ? ' primeira' : '') + '" style="animation-delay:' + (i * 0.04) + 's">' +
         '<div class="op-head"><span class="op-num">Opção ' + (i + 1) + '</span>' + (i === 0 ? '<span class="selo">Mais rápida</span>' : '') + '</div>' +
         '<div class="venc"><span class="rot">Vencimento</span><span class="dia">' + dataBR(o.vencimento).slice(0, 5) + '</span></div>' +
@@ -188,7 +196,6 @@
           '<div class="linha limite"><span>Data limite de contratação</span><b>' + dataBR(o.limite) + '</b></div>' +
           '<div class="linha destaque"><span>Vigência</span><b>' + dataBR(o.vigencia) + '</b></div>' +
         '</div>' +
-        '<button type="button" class="copiar" data-texto="' + textoCliente(o).replace(/"/g, '&quot;') + '" aria-label="Copiar dados da opção ' + (i + 1) + '">' + SVG_COPIAR + 'Copiar</button>' +
         '</article>';
     }).join('');
   }
@@ -201,22 +208,12 @@
   $('dataBase').addEventListener('change', render);
   $('btnHoje').addEventListener('click', function(){ $('dataBase').value = isoLocal(hoje()); render(); });
 
-  var toast = $('toast'), tTimer;
-  function avisar(t){ toast.textContent = t; toast.classList.add('show'); clearTimeout(tTimer); tTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1800); }
-  function copiar(t){
-    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
-    return new Promise(function(ok, falha){
-      var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select(); try { document.execCommand('copy') ? ok() : falha(); } catch(e){ falha(); } document.body.removeChild(ta);
-    });
-  }
-  $('opcoes').addEventListener('click', function(e){
-    var b = e.target.closest('.copiar'); if (!b) return;
-    copiar(b.dataset.texto).then(function(){
-      b.classList.add('ok'); avisar('Copiado. Cole no WhatsApp do cliente.');
-      setTimeout(function(){ b.classList.remove('ok'); }, 1500);
-    }, function(){ avisar('Não foi possível copiar.'); });
+  $('filtro').addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if (!b) return;
+    filtro = b.dataset.venc; render();
   });
+
+  $('versao').textContent = 'Versão ' + VERSAO.numero + ' · publicada em ' + VERSAO.publicada.replace(' ', ' às ');
 
   render();
 })();
