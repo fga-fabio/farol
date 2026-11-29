@@ -31,10 +31,6 @@
     border:1px solid rgba(255,255,255,.3); background:rgba(255,255,255,.1); color:#fff; font-size:13px; font-family:inherit; outline:none;}
   .busca::placeholder{color:rgba(255,255,255,.55);}
   .busca:focus{border-color:var(--orange); background:rgba(255,255,255,.18);}
-  .btn-sair{padding:7px 16px; font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
-    color:#fff; background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.35); border-radius:8px; cursor:pointer;
-    font-family:inherit; transition:background .15s ease;}
-  .btn-sair:hover{background:rgba(255,255,255,.22);}
 
   .quicknav{max-width:1680px; margin:0 auto; padding:0 16px; display:grid; grid-template-columns:repeat(4,1fr); gap:22px;
     border-top:1px solid rgba(255,255,255,.08);}
@@ -84,7 +80,6 @@
     .masthead-logo{width:34px; height:34px;}
     .masthead-text h1{font-size:17px;}
     .busca{order:3; width:100%; max-width:none; margin-left:0;}
-    .btn-sair{margin-left:auto; padding:6px 12px; font-size:11px;}
     .quicknav a{padding:10px 8px; font-size:11.5px;}
     main{grid-template-columns:1fr; gap:30px;}
   }
@@ -100,7 +95,6 @@
       <p>Acesso rápido aos sistemas do dia a dia</p>
     </div>
     <input id="busca" class="busca" type="search" placeholder="Buscar sistema..." aria-label="Buscar sistema">
-    <form method="POST" action="/api/logout" style="margin:0"><button type="submit" class="btn-sair">Sair</button></form>
   </div>
   <nav class="quicknav" id="quicknav"></nav>
 </header>
