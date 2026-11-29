@@ -24,8 +24,7 @@
   .divisor{height:4px; border-radius:4px; background:var(--linha); margin:26px 0 0; max-width:300px;}
 
   .form{margin:auto 0; width:100%; max-width:300px; padding:40px 0;}
-  .form h1{margin:0 0 4px; font-size:22px; font-weight:700; color:var(--ink);}
-  .form .sub{margin:0 0 26px; font-size:13px; color:var(--ink-soft);}
+  .form h1{margin:0 0 22px; font-size:22px; font-weight:700; color:var(--ink);}
   .rotulo{display:block; font-size:14px; font-weight:600; color:var(--azul); margin-bottom:8px;}
 
   .campo{position:relative; display:flex; align-items:stretch; border:1px solid var(--borda); border-radius:6px; background:#fff; transition:border-color .15s, box-shadow .15s;}
@@ -51,7 +50,6 @@
   .btn:focus-visible{outline:3px solid rgba(23,57,166,.35); outline-offset:2px;}
   .btn:disabled{opacity:.7; cursor:wait;}
 
-  .rodape{font-size:10.5px; color:#9AA7B8; letter-spacing:.03em;}
 
   @media (max-width:860px){
     .tela{grid-template-columns:1fr; grid-template-rows:200px 1fr;}
@@ -71,8 +69,7 @@
     <div class="divisor"></div>
 
     <form class="form" method="POST" action="/api/login" autocomplete="off" id="form">
-      <h1>Farol</h1>
-      <p class="sub">Acesso rápido aos sistemas do time de vendas</p>
+      <h1>Área Logada</h1>
 
       <label class="rotulo" for="senha">Senha</label>
       <div class="campo" id="campo">
@@ -98,7 +95,6 @@
       </button>
     </form>
 
-    <div class="rodape">Hapvida NotreDame Intermédica &copy; 2026 · Uso interno</div>
   </main>
 </div>
 
