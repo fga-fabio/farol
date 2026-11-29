@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Farol | Vencimento e Vigência</title>
+<link rel="icon" type="image/jpeg" href="/img/favicon.jpg">
+<style>
+  :root{
+    --ink:#0B1F33; --ink-soft:#57687F;
+    --blue-deep:#0A2E5C; --blue-deep-2:#0E3A73; --blue:#1A5FBF; --blue-soft:#EAF1FB;
+    --paper:#F5F7FA; --card:#FFFFFF; --line:#E1E7EF; --orange:#FF6B00; --orange-soft:#FFF3E8;
+    --green:#13804B; --green-soft:#E7F6EE;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--paper); color:var(--ink);
+    font-family:'IBM Plex Sans', -apple-system, 'Segoe UI', Arial, sans-serif; -webkit-font-smoothing:antialiased;}
+  a{color:inherit; text-decoration:none;}
+  button, input{font-family:inherit;}
+
+  .masthead{position:sticky; top:0; z-index:50; color:#fff;
+    background:linear-gradient(180deg, var(--blue-deep) 0%, var(--blue-deep-2) 100%); box-shadow:0 8px 24px rgba(10,46,92,.18);}
+  .masthead-inner{max-width:1180px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; gap:12px;}
+  .masthead-logo{width:40px; height:40px; object-fit:contain; flex:none;}
+  .masthead-text h1{margin:0; font-size:19px; font-weight:700;}
+  .masthead-text p{margin:0; font-size:11px; color:rgba(255,255,255,.7);}
+  .btn-voltar{margin-left:auto; padding:8px 14px; font-size:12px; font-weight:600; letter-spacing:.05em; text-transform:uppercase;
+    color:#fff; background:var(--orange); border-radius:8px;}
+  .btn-voltar:hover{background:#e05e00;}
+
+  .wrap{max-width:1180px; margin:0 auto; padding:20px 16px 60px;}
+  .topo{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px 20px; margin-bottom:16px;}
+  .topo h2{margin:0; font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;}
+  .topo p{margin:4px 0 0; font-size:13px; color:var(--ink-soft);}
+  .topo p b{color:var(--ink);}
+  .data-ref{display:flex; align-items:center; gap:8px; font-size:12px; color:var(--ink-soft);}
+  .data-ref input{padding:7px 9px; border:1px solid var(--line); border-radius:7px; font-size:13px; color:var(--ink); background:#fff;}
+  .data-ref button{padding:7px 10px; border:1px solid var(--line); border-radius:7px; background:#fff; font-size:12px; color:var(--blue-deep); cursor:pointer;}
+  .data-ref button:hover{background:var(--blue-soft);}
+
+  .grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:14px;}
+  .opcao{position:relative; background:var(--card); border:1px solid var(--line); border-top:4px solid var(--blue-deep); border-radius:12px;
+    padding:16px 16px 14px; display:flex; flex-direction:column; gap:12px;
+    opacity:0; transform:translateY(6px); animation:entrar .35s ease forwards;}
+  .opcao.primeira{border-top-color:var(--orange);}
+  @keyframes entrar{to{opacity:1; transform:none;}}
+  .op-head{display:flex; align-items:center; gap:10px;}
+  .op-num{font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft);}
+  .selo{margin-left:auto; font-size:10px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--orange);
+    background:var(--orange-soft); padding:3px 8px; border-radius:5px;}
+  .venc{display:flex; align-items:baseline; gap:8px;}
+  .venc .dia{font-size:30px; font-weight:700; color:var(--blue-deep); line-height:1;}
+  .venc .rot{font-size:12px; color:var(--ink-soft);}
+  .linhas{display:flex; flex-direction:column; gap:7px; border-top:1px solid #EEF2F7; padding-top:12px;}
+  .linha{display:flex; justify-content:space-between; gap:10px; font-size:13px;}
+  .linha span{color:var(--ink-soft);}
+  .linha b{font-weight:600; text-align:right;}
+  .linha.destaque b{color:var(--green); font-size:15px;}
+  .janela{font-size:11px; color:var(--ink-soft);}
+  .copiar{align-self:flex-end; display:flex; align-items:center; gap:6px; padding:6px 10px; border:none; border-radius:6px; background:transparent;
+    color:var(--ink-soft); font-size:11.5px; cursor:pointer; opacity:.75;}
+  .copiar:hover, .copiar:focus-visible{opacity:1; background:var(--blue-soft); color:var(--blue-deep);}
+  .copiar.ok{opacity:1; color:var(--green); background:var(--green-soft);}
+
+  .regras{margin-top:22px; display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .box{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px;}
+  .box b.t{display:block; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:8px;}
+  .box ul{margin:0; padding-left:16px;}
+  .box li{font-size:12px; color:var(--ink-soft); line-height:1.6;}
+  .box li strong{color:var(--ink); font-weight:600;}
+  table{width:100%; border-collapse:collapse; font-size:12px;}
+  th{text-align:left; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft); font-weight:600; padding:4px 0 6px; border-bottom:1px solid var(--line);}
+  td{padding:5px 0; border-bottom:1px solid #F0F3F8;}
+  tr:last-child td{border-bottom:none;}
+
+  .toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px); background:var(--ink); color:#fff; font-size:13px;
+    padding:10px 16px; border-radius:8px; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:100;}
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){ .opcao{animation:none; opacity:1; transform:none;} }
+  @media (max-width:900px){ .grid{grid-template-columns:1fr 1fr;} .regras{grid-template-columns:1fr;} }
+  @media (max-width:560px){ .grid{grid-template-columns:1fr;} .wrap{padding:14px 12px 40px;} }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a href="/"><img class="masthead-logo" src="/img/logo-simbolo.png" alt="Voltar ao Farol"></a>
+    <div class="masthead-text">
+      <h1>Vencimento e Vigência</h1>
+      <p>As 6 opções disponíveis para o cliente</p>
+    </div>
+    <a class="btn-voltar" href="/">Voltar</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="topo">
+    <div>
+      <h2>Opções disponíveis</h2>
+      <p id="resumo"></p>
+    </div>
+    <label class="data-ref">Simular a partir de
+      <input type="date" id="dataBase" aria-label="Data da simulação">
+      <button type="button" id="btnHoje">Hoje</button>
+    </label>
+  </div>
+
+  <div class="grid" id="opcoes"></div>
+
+  <div class="regras">
+    <div class="box">
+      <b class="t">Como funciona</b>
+      <ul>
+        <li>A vigência mais próxima possível é <strong>hoje + 5 dias</strong>.</li>
+        <li><strong>1º boleto:</strong> vence 3 dias após a vigência.</li>
+        <li><strong>A partir do 2º boleto:</strong> vence no dia escolhido, conforme a tabela ao lado.</li>
+        <li>Caso a vigência escolhida atrase, será ajustada automaticamente de acordo com a data da implantação, podendo alterar o vencimento também.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <b class="t">Tabela de vencimento</b>
+      <table>
+        <thead><tr><th>Vigência entre</th><th>Novo vencimento</th></tr></thead>
+        <tbody id="tabela"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  // Janelas de vigencia (dia inicial, dia final) e o vencimento correspondente
+  var JANELAS = [
+    { de:1,  ate:5,  venc:5 },
+    { de:6,  ate:10, venc:10 },
+    { de:11, ate:15, venc:15 },
+    { de:16, ate:20, venc:20 },
+    { de:21, ate:25, venc:25 },
+    { de:26, ate:31, venc:30 },
+  ];
+  var PRAZO_VIGENCIA = 5, PRAZO_1BOLETO = 3, TOTAL = 6;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var pad = function(n){ return (n < 10 ? '0' : '') + n; };
+  var dataBR = function(d){ return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear(); };
+  var somar = function(d, dias){ var x = new Date(d); x.setDate(x.getDate() + dias); return x; };
+  var ultimoDia = function(a, m){ return new Date(a, m + 1, 0).getDate(); };
+  var semana = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+  var isoLocal = function(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+  function hoje(){ var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+
+  function calcular(base){
+    var minimo = somar(base, PRAZO_VIGENCIA), lista = [];
+    var ano = minimo.getFullYear(), mes = minimo.getMonth();
+    while (lista.length < TOTAL) {
+      for (var i = 0; i < JANELAS.length && lista.length < TOTAL; i++) {
+        var j = JANELAS[i];
+        var inicio = new Date(ano, mes, j.de);
+        var fim = new Date(ano, mes, Math.min(j.ate, ultimoDia(ano, mes)));
+        if (fim < minimo) continue;
+        var vigencia = inicio < minimo ? minimo : inicio;
+        lista.push({ venc:j.venc, vigencia:vigencia, fim:fim, boleto1:somar(vigencia, PRAZO_1BOLETO) });
+      }
+      mes++; if (mes > 11) { mes = 0; ano++; }
+    }
+    return { minimo:minimo, lista:lista };
+  }
+
+  var SVG_COPIAR = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+
+  function textoCliente(o){
+    return 'Vigência: ' + dataBR(o.vigencia) + '\n1º boleto: ' + dataBR(o.boleto1) + '\nDemais boletos: todo dia ' + pad(o.venc);
+  }
+
+  function render(){
+    var base = $('dataBase').value ? new Date($('dataBase').value + 'T00:00:00') : hoje();
+    var r = calcular(base);
+    $('resumo').innerHTML = 'Base <b>' + dataBR(base) + '</b> · vigência mínima (D+5): <b>' + dataBR(r.minimo) + '</b>';
+    $('opcoes').innerHTML = r.lista.map(function(o, i){
+      var unica = o.vigencia.getTime() === o.fim.getTime();
+      return '<article class="opcao' + (i === 0 ? ' primeira' : '') + '" style="animation-delay:' + (i * 0.04) + 's">' +
+        '<div class="op-head"><span class="op-num">Opção ' + (i + 1) + '</span>' + (i === 0 ? '<span class="selo">Mais rápida</span>' : '') + '</div>' +
+        '<div class="venc"><span class="dia">Dia ' + pad(o.venc) + '</span><span class="rot">vencimento a partir do 2º boleto</span></div>' +
+        '<div class="linhas">' +
+          '<div class="linha destaque"><span>Vigência</span><b>' + dataBR(o.vigencia) + '</b></div>' +
+          '<div class="janela">' + semana[o.vigencia.getDay()] + (unica ? ' · última data desta faixa' : ' · pode escolher até ' + dataBR(o.fim)) + '</div>' +
+          '<div class="linha"><span>1º boleto</span><b>' + dataBR(o.boleto1) + '</b></div>' +
+        '</div>' +
+        '<button type="button" class="copiar" data-texto="' + textoCliente(o).replace(/"/g, '&quot;') + '" aria-label="Copiar dados da opção ' + (i + 1) + '">' + SVG_COPIAR + 'Copiar</button>' +
+        '</article>';
+    }).join('');
+  }
+
+  $('tabela').innerHTML = JANELAS.map(function(j){
+    return '<tr><td>' + pad(j.de) + ' a ' + pad(j.ate) + '</td><td>Dia ' + pad(j.venc) + '</td></tr>';
+  }).join('');
+
+  $('dataBase').value = isoLocal(hoje());
+  $('dataBase').addEventListener('change', render);
+  $('btnHoje').addEventListener('click', function(){ $('dataBase').value = isoLocal(hoje()); render(); });
+
+  var toast = $('toast'), tTimer;
+  function avisar(t){ toast.textContent = t; toast.classList.add('show'); clearTimeout(tTimer); tTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1800); }
+  function copiar(t){
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    return new Promise(function(ok, falha){
+      var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); try { document.execCommand('copy') ? ok() : falha(); } catch(e){ falha(); } document.body.removeChild(ta);
+    });
+  }
+  $('opcoes').addEventListener('click', function(e){
+    var b = e.target.closest('.copiar'); if (!b) return;
+    copiar(b.dataset.texto).then(function(){
+      b.classList.add('ok'); avisar('Copiado. Cole no WhatsApp do cliente.');
+      setTimeout(function(){ b.classList.remove('ok'); }, 1500);
+    }, function(){ avisar('Não foi possível copiar.'); });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
