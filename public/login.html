@@ -7,52 +7,123 @@
 <title>Farol | Acesso</title>
 <link rel="icon" type="image/jpeg" href="/img/favicon.jpg">
 <style>
+  :root{
+    --ink:#0B1F33; --ink-soft:#5B6B80; --azul:#1739A6; --azul-escuro:#0F2C86;
+    --campo:#EDF2FC; --borda:#C7D2E6; --linha:#EEF2F8; --erro:#C0392B;
+  }
   *{box-sizing:border-box;}
-  body{margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:18px;
-    background:linear-gradient(160deg,#0a1f5c 0%,#1a3a8f 50%,#0d2870 100%);
+  html,body{height:100%;}
+  body{margin:0; background:#fff; color:var(--ink);
     font-family:'IBM Plex Sans', -apple-system, 'Segoe UI', Arial, sans-serif; -webkit-font-smoothing:antialiased;}
-  .gate-box{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); border-radius:20px;
-    padding:44px 40px 36px; width:100%; max-width:360px; box-shadow:0 20px 60px rgba(0,0,0,.4); text-align:center;}
-  .gate-logo{display:flex; align-items:center; justify-content:center; margin-bottom:28px;}
-  .gate-logo img{height:46px; width:auto; max-width:100%;}
-  .gate-title{color:#fff; font-size:22px; font-weight:700; letter-spacing:.3px; margin-bottom:4px;}
-  .gate-sub{color:rgba(255,255,255,.7); font-size:11px; margin-bottom:32px; letter-spacing:1.5px; font-weight:600;}
-  .gate-label{display:block; text-align:left; color:rgba(255,255,255,.85); font-size:10px; font-weight:700;
-    letter-spacing:1.5px; text-transform:uppercase; margin-bottom:8px;}
-  .gate-input{width:100%; padding:14px 16px; background:rgba(255,255,255,.12); border:1.5px solid rgba(255,255,255,.25);
-    border-radius:10px; color:#fff; font-size:14px; outline:none; transition:border-color .2s; font-family:inherit;}
-  .gate-input:focus{border-color:#FF6B00; background:rgba(255,255,255,.18);}
-  .gate-input::placeholder{color:rgba(255,255,255,.4);}
-  .gate-btn{margin-top:16px; width:100%; padding:15px; background:#FF6B00; border:none; border-radius:10px;
-    color:#fff; font-size:14px; font-weight:800; letter-spacing:2px; cursor:pointer; transition:background .2s; font-family:inherit;}
-  .gate-btn:hover{background:#e05e00;}
-  .gate-btn:disabled{opacity:.6; cursor:wait;}
-  .gate-msg{margin-top:12px; min-height:16px; color:#ff9a9a; font-size:11.5px; font-weight:700;}
-  .gate-footer{margin-top:20px; color:rgba(255,255,255,.35); font-size:10px; letter-spacing:1px; text-transform:uppercase;}
+
+  .tela{display:grid; grid-template-columns:minmax(0, 2fr) minmax(360px, 1fr); min-height:100vh;}
+  .foto{background:#DCE6F2 url('/img/login-foto.webp') center 30% / cover no-repeat;}
+
+  .painel{display:flex; flex-direction:column; padding:28px 40px 24px; box-shadow:-6px 0 24px rgba(11,31,51,.06); position:relative; z-index:1;}
+  .logo img{height:34px; width:auto; display:block;}
+  .divisor{height:4px; border-radius:4px; background:var(--linha); margin:26px 0 0; max-width:300px;}
+
+  .form{margin:auto 0; width:100%; max-width:300px; padding:40px 0;}
+  .form h1{margin:0 0 4px; font-size:22px; font-weight:700; color:var(--ink);}
+  .form .sub{margin:0 0 26px; font-size:13px; color:var(--ink-soft);}
+  .rotulo{display:block; font-size:14px; font-weight:600; color:var(--azul); margin-bottom:8px;}
+
+  .campo{position:relative; display:flex; align-items:stretch; border:1px solid var(--borda); border-radius:6px; background:#fff; transition:border-color .15s, box-shadow .15s;}
+  .campo:focus-within{border-color:var(--azul); box-shadow:0 0 0 3px rgba(23,57,166,.12);}
+  .campo.erro{border-color:var(--erro);}
+  .campo legend{position:absolute; top:-8px; left:9px; padding:0 4px; background:#fff; font-size:10.5px; color:var(--ink-soft); line-height:14px;}
+  .campo input{flex:1; min-width:0; border:none; outline:none; background:var(--campo); border-radius:5px 0 0 5px;
+    padding:14px 12px 12px; font-size:15px; color:var(--ink); font-family:inherit;}
+  .campo .acoes{display:flex; align-items:center; padding:0 4px; gap:2px;}
+  .campo .acoes button{width:34px; height:34px; border:none; background:transparent; border-radius:6px; cursor:pointer; color:#4A5A70;
+    display:flex; align-items:center; justify-content:center;}
+  .campo .acoes button:hover{background:#F1F4F9;}
+  .campo .acoes button:focus-visible{outline:2px solid var(--azul); outline-offset:1px;}
+  .campo .acoes .sep{width:1px; height:22px; background:var(--borda);}
+  .campo .acoes [hidden]{display:none;}
+
+  .msg{min-height:18px; margin-top:8px; font-size:12px; font-weight:600; color:var(--erro);}
+  .btn{margin-top:10px; width:100%; display:flex; align-items:center; justify-content:center; gap:10px; padding:13px 16px;
+    border:none; border-radius:999px; background:var(--azul); color:#fff; font-size:14.5px; font-weight:600; cursor:pointer;
+    font-family:inherit; transition:background .15s, transform .1s;}
+  .btn:hover{background:var(--azul-escuro);}
+  .btn:active{transform:scale(.99);}
+  .btn:focus-visible{outline:3px solid rgba(23,57,166,.35); outline-offset:2px;}
+  .btn:disabled{opacity:.7; cursor:wait;}
+
+  .rodape{font-size:10.5px; color:#9AA7B8; letter-spacing:.03em;}
+
+  @media (max-width:860px){
+    .tela{grid-template-columns:1fr; grid-template-rows:200px 1fr;}
+    .foto{background-position:center 25%;}
+    .painel{box-shadow:none; padding:22px 20px 20px; border-radius:18px 18px 0 0; margin-top:-18px; background:#fff;}
+    .form{max-width:none; padding:28px 0;}
+    .divisor{max-width:none;}
+  }
 </style>
 </head>
 <body>
-  <form class="gate-box" method="POST" action="/api/login" autocomplete="off" id="form">
-    <div class="gate-logo"><img src="/img/logo-branco.png" alt="Hapvida NotreDame Intermédica"></div>
-    <div class="gate-title">Farol</div>
-    <div class="gate-sub">ACESSO RÁPIDO AOS SISTEMAS</div>
-    <label class="gate-label" for="senha">Senha de acesso</label>
-    <input id="senha" name="senha" class="gate-input" type="password" placeholder="Digite a senha" required autofocus>
-    <input type="hidden" name="voltar" id="voltar" value="/">
-    <button type="submit" class="gate-btn" id="btn">ACESSAR</button>
-    <div class="gate-msg" id="msg" role="alert"></div>
-    <div class="gate-footer">Hapvida NotreDame Intermédica &copy; 2026</div>
-  </form>
+<div class="tela">
+  <div class="foto" role="img" aria-label="Médica sorrindo com uma criança"></div>
+
+  <main class="painel">
+    <div class="logo"><img src="/img/logo-azul.png" alt="Hapvida NotreDame Intermédica"></div>
+    <div class="divisor"></div>
+
+    <form class="form" method="POST" action="/api/login" autocomplete="off" id="form">
+      <h1>Farol</h1>
+      <p class="sub">Acesso rápido aos sistemas do time de vendas</p>
+
+      <label class="rotulo" for="senha">Senha</label>
+      <div class="campo" id="campo">
+        <legend>Digite sua senha</legend>
+        <input id="senha" name="senha" type="password" required autofocus aria-describedby="msg">
+        <div class="acoes">
+          <button type="button" id="limpar" aria-label="Limpar senha" title="Limpar" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+          <span class="sep" id="sep" hidden></span>
+          <button type="button" id="olho" aria-label="Mostrar senha" title="Mostrar senha" aria-pressed="false">
+            <svg id="olhoFechado" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg>
+            <svg id="olhoAberto" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <input type="hidden" name="voltar" id="voltar" value="/">
+      <div class="msg" id="msg" role="alert"></div>
+
+      <button type="submit" class="btn" id="btn">
+        Acessar conta
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
+      </button>
+    </form>
+
+    <div class="rodape">Hapvida NotreDame Intermédica &copy; 2026 · Uso interno</div>
+  </main>
+</div>
+
 <script>
-  (function(){
-    var q = new URLSearchParams(location.search), erro = q.get('erro');
-    if (q.get('voltar')) document.getElementById('voltar').value = q.get('voltar');
-    var msg = document.getElementById('msg');
-    if (erro === 'senha') msg.textContent = 'Senha incorreta.';
-    document.getElementById('form').addEventListener('submit', function(){
-      document.getElementById('btn').disabled = true;
-    });
-  })();
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var q = new URLSearchParams(location.search);
+  if (q.get('voltar')) $('voltar').value = q.get('voltar');
+  if (q.get('erro') === 'senha') { $('msg').textContent = 'Senha incorreta. Tente novamente.'; $('campo').classList.add('erro'); }
+
+  var senha = $('senha');
+  function atualizar(){ var tem = senha.value.length > 0; $('limpar').hidden = !tem; $('sep').hidden = !tem; }
+  senha.addEventListener('input', function(){ atualizar(); $('campo').classList.remove('erro'); $('msg').textContent = ''; });
+  $('limpar').addEventListener('click', function(){ senha.value = ''; atualizar(); senha.focus(); });
+  $('olho').addEventListener('click', function(){
+    var mostrar = senha.type === 'password';
+    senha.type = mostrar ? 'text' : 'password';
+    $('olhoAberto').hidden = !mostrar; $('olhoFechado').hidden = mostrar;
+    this.setAttribute('aria-pressed', String(mostrar));
+    this.setAttribute('aria-label', mostrar ? 'Ocultar senha' : 'Mostrar senha');
+    this.title = mostrar ? 'Ocultar senha' : 'Mostrar senha';
+    senha.focus();
+  });
+  $('form').addEventListener('submit', function(){ $('btn').disabled = true; });
+})();
 </script>
 </body>
 </html>
