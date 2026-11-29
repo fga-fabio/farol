@@ -30,6 +30,7 @@ window.FAROL_SECOES = [
     titulo: 'Base do Conhecimento',
     descricao: 'Produtos, treinamento e regras de comercialização',
     links: [
+      { titulo: 'Carências', url: '/carencias.html', interno: true, nota: 'Simulador com imagem para WhatsApp e PDF' },
       { titulo: 'NotreDame', url: 'https://central-notredamesaude.netlify.app/' },
       { titulo: 'Treinamento', url: '/treinamento.html', interno: true },
       { titulo: 'Tabela de Preço Original', url: 'https://drive.google.com/drive/folders/1a-AxbjNOXg2mAsg1BflJOWZCKS5W0bpd', nota: 'Pasta no Google Drive' },

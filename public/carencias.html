@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Farol | Carências</title>
+<link rel="icon" type="image/jpeg" href="/img/favicon.jpg">
+<style>
+  :root{
+    --ink:#0B1F33; --ink-soft:#57687F;
+    --blue-deep:#0A2E5C; --blue-deep-2:#0E3A73; --blue:#1A5FBF; --blue-soft:#EAF1FB;
+    --paper:#F5F7FA; --card:#FFFFFF; --line:#E1E7EF; --orange:#FF6B00; --orange-soft:#FFF3E8;
+    --green:#13804B; --green-soft:#E7F6EE;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--paper); color:var(--ink);
+    font-family:'IBM Plex Sans', -apple-system, 'Segoe UI', Arial, sans-serif; -webkit-font-smoothing:antialiased;}
+  a{color:inherit; text-decoration:none;}
+  button{font-family:inherit;}
+
+  .masthead{position:sticky; top:0; z-index:50; color:#fff;
+    background:linear-gradient(180deg, var(--blue-deep) 0%, var(--blue-deep-2) 100%); box-shadow:0 8px 24px rgba(10,46,92,.18);}
+  .masthead-inner{max-width:1280px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; gap:12px;}
+  .masthead-logo{width:40px; height:40px; object-fit:contain; flex:none;}
+  .masthead-text h1{margin:0; font-size:19px; font-weight:700;}
+  .masthead-text p{margin:0; font-size:11px; color:rgba(255,255,255,.7);}
+  .btn-voltar{margin-left:auto; padding:8px 14px; font-size:12px; font-weight:600; letter-spacing:.05em; text-transform:uppercase;
+    color:#fff; background:var(--orange); border-radius:8px;}
+  .btn-voltar:hover{background:#e05e00;}
+
+  .layout{max-width:1280px; margin:0 auto; padding:20px 16px 60px; display:grid; grid-template-columns:340px 1fr; gap:24px; align-items:start;}
+
+  /* Painel de classificacao */
+  .painel{position:sticky; top:84px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px;}
+  .painel h2{margin:0 0 4px; font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;}
+  .painel .sub{margin:0 0 16px; font-size:12px; color:var(--ink-soft);}
+  .passo{margin-bottom:16px;}
+  .passo[hidden]{display:none;}
+  .passo-label{display:block; font-size:12.5px; font-weight:600; margin-bottom:8px;}
+  .passo-label small{font-weight:400; color:var(--ink-soft);}
+  .opcoes{display:flex; flex-wrap:wrap; gap:6px;}
+  .opcoes.col{flex-direction:column;}
+  .op{padding:9px 12px; border:1.5px solid var(--line); background:#fff; border-radius:8px; font-size:13px; font-weight:500; color:var(--ink);
+    cursor:pointer; text-align:left; transition:border-color .15s, background .15s;}
+  .op:hover{border-color:#B9C7DA;}
+  .op[aria-pressed="true"]{border-color:var(--orange); background:var(--orange-soft); font-weight:600;}
+  .op:focus-visible{outline:2px solid var(--blue); outline-offset:2px;}
+  .op .tag{display:inline-block; margin-left:6px; font-size:10px; font-weight:700; color:var(--orange); letter-spacing:.04em;}
+  .opcoes.meses .op{min-width:58px; text-align:center;}
+
+  .acoes{border-top:1px solid var(--line); padding-top:14px; margin-top:4px; display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .acao{display:flex; align-items:center; justify-content:center; gap:7px; padding:10px; border-radius:8px; border:1px solid var(--line);
+    background:#fff; font-size:12.5px; font-weight:600; color:var(--blue-deep); cursor:pointer;}
+  .acao:hover{background:var(--blue-soft);}
+  .acao.principal{grid-column:1 / -1; background:var(--orange); border-color:var(--orange); color:#fff; font-size:13.5px; padding:12px;}
+  .acao.principal:hover{background:#e05e00;}
+  .acao:disabled{opacity:.6; cursor:wait;}
+  .acao[hidden]{display:none;}
+
+  /* Cartao exportavel */
+  .resultado{display:flex; justify-content:center;}
+  .cartao{width:100%; max-width:760px; background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden;
+    box-shadow:0 10px 30px rgba(10,46,92,.08);}
+  .cartao-topo{display:flex; align-items:center; gap:14px; padding:18px 22px; color:#fff;
+    background:linear-gradient(135deg, var(--blue-deep) 0%, #123F80 100%);}
+  .cartao-topo img{height:30px; width:auto;}
+  .cartao-topo .titulo{margin-left:auto; text-align:right;}
+  .cartao-topo .titulo b{display:block; font-size:17px; letter-spacing:.02em;}
+  .cartao-topo .titulo span{font-size:11px; color:rgba(255,255,255,.75);}
+  .cenario{display:flex; align-items:center; gap:10px; padding:12px 22px; background:var(--orange-soft); border-bottom:1px solid #FBDCC2;}
+  .cenario .selo{flex:none; font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#fff; background:var(--orange);
+    padding:4px 9px; border-radius:5px;}
+  .cenario .texto{font-size:13.5px; font-weight:600; color:var(--ink);}
+
+  table{width:100%; border-collapse:collapse;}
+  th{font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); font-weight:600; text-align:left; padding:10px 22px 8px;
+    border-bottom:1px solid var(--line);}
+  th:last-child{text-align:right;}
+  td{padding:10px 22px; border-bottom:1px solid #EEF2F7; vertical-align:middle;}
+  tr:last-child td{border-bottom:none;}
+  .g-titulo{font-size:13.5px; font-weight:600;}
+  .g-desc{font-size:11px; color:var(--ink-soft); margin-top:2px; line-height:1.35;}
+  .prazo{text-align:right; white-space:nowrap;}
+  .prazo span{display:inline-block; min-width:92px; text-align:center; font-size:13.5px; font-weight:700; padding:5px 10px; border-radius:6px;
+    background:var(--blue-soft); color:var(--blue-deep);}
+  .prazo span.reduzido{background:var(--green-soft); color:var(--green);}
+  .migracao{margin:18px 22px; padding:16px; border-radius:10px; background:var(--blue-soft); border-left:4px solid var(--blue-deep);
+    font-size:14px; font-weight:600; line-height:1.45;}
+  .legenda{display:flex; align-items:center; gap:6px; padding:8px 22px 0; font-size:10.5px; color:var(--ink-soft);}
+  .legenda i{width:10px; height:10px; border-radius:3px; background:var(--green-soft); border:1px solid #B5E2C9; display:inline-block;}
+  .legenda[hidden]{display:none;}
+
+  .notas{margin:14px 22px 0; padding:12px 0 0; border-top:1px dashed #D5DEEA;}
+  .notas b{display:block; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:4px;}
+  .notas ul{margin:0; padding-left:14px;}
+  .notas li{font-size:10.5px; color:var(--ink-soft); line-height:1.5;}
+  .cartao-rodape{display:flex; justify-content:space-between; gap:10px; padding:12px 22px 16px; font-size:10px; color:#8A99AD;}
+
+  .toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px); background:var(--ink); color:#fff; font-size:13px;
+    padding:10px 16px; border-radius:8px; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:100; max-width:90vw; text-align:center;}
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr;}
+    .painel{position:static;}
+  }
+  @media (max-width:560px){
+    .layout{padding:14px 10px 40px;}
+    .cartao-topo{padding:14px 14px;}
+    .cartao-topo img{height:24px;}
+    .cartao-topo .titulo b{font-size:15px;}
+    .cenario, th, td{padding-left:14px; padding-right:14px;}
+    .notas, .migracao{margin-left:14px; margin-right:14px;}
+    .cartao-rodape{padding-left:14px; padding-right:14px;}
+    .prazo span{min-width:76px; font-size:12.5px; padding:4px 7px;}
+    .g-desc{display:none;}
+  }
+
+  /* Versao exportada: largura fixa e descricoes visiveis */
+  .exportando{width:720px !important; max-width:none !important; border-radius:0 !important; box-shadow:none !important; border:none !important;}
+  .exportando .g-desc{display:block !important;}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a href="/"><img class="masthead-logo" src="/img/logo-simbolo.png" alt="Voltar ao Farol"></a>
+    <div class="masthead-text">
+      <h1>Carências</h1>
+      <p>Simule e envie ao cliente pelo WhatsApp ou em PDF</p>
+    </div>
+    <a class="btn-voltar" href="/">Voltar</a>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="painel" aria-label="Classificação do cliente">
+    <h2>Classifique o cliente</h2>
+    <p class="sub">A tabela atualiza na hora.</p>
+
+    <div class="passo">
+      <span class="passo-label" id="lblPlano">Tem plano atualmente?</span>
+      <div class="opcoes col" role="group" aria-labelledby="lblPlano" data-campo="situacao">
+        <button type="button" class="op" data-valor="nao" aria-pressed="true">Não <span class="tag">PROMOCIONAL VENDA</span></button>
+        <button type="button" class="op" data-valor="sim" aria-pressed="false">Sim, tem plano</button>
+        <button type="button" class="op" data-valor="inclusao" aria-pressed="false">Inclusão após a vigência</button>
+      </div>
+    </div>
+
+    <div class="passo" id="passoOrigem" hidden>
+      <span class="passo-label" id="lblOrigem">Qual a operadora atual?</span>
+      <div class="opcoes col" role="group" aria-labelledby="lblOrigem" data-campo="origem">
+        <button type="button" class="op" data-valor="hapvida" aria-pressed="false">Hapvida para Hapvida</button>
+        <button type="button" class="op" data-valor="outras" aria-pressed="false">Outra operadora</button>
+      </div>
+    </div>
+
+    <div class="passo" id="passoHapvida" hidden>
+      <span class="passo-label" id="lblHap">Tempo no plano Hapvida</span>
+      <div class="opcoes" role="group" aria-labelledby="lblHap" data-campo="hapvida">
+        <button type="button" class="op" data-valor="ate11" aria-pressed="false">Até 11 meses</button>
+        <button type="button" class="op" data-valor="acima12" aria-pressed="false">Acima de 12 meses</button>
+      </div>
+    </div>
+
+    <div class="passo" id="passoOutras" hidden>
+      <span class="passo-label" id="lblOutras">Tempo na operadora atual <small>(informe o tempo)</small></span>
+      <div class="opcoes meses" role="group" aria-labelledby="lblOutras" data-campo="meses">
+        <button type="button" class="op" data-valor="6" aria-pressed="false">+6 meses</button>
+        <button type="button" class="op" data-valor="7" aria-pressed="false">+7 meses</button>
+        <button type="button" class="op" data-valor="8" aria-pressed="false">+8 meses</button>
+        <button type="button" class="op" data-valor="9" aria-pressed="false">+9 meses</button>
+        <button type="button" class="op" data-valor="10" aria-pressed="false">+10 meses</button>
+        <button type="button" class="op" data-valor="11" aria-pressed="false">+11 meses</button>
+        <button type="button" class="op" data-valor="12" aria-pressed="false">+12 meses</button>
+      </div>
+    </div>
+
+    <div class="acoes">
+      <button type="button" class="acao principal" id="btnCompartilhar" hidden>Enviar no WhatsApp</button>
+      <button type="button" class="acao principal" id="btnCopiar">Copiar imagem</button>
+      <button type="button" class="acao" id="btnPng">Baixar imagem</button>
+      <button type="button" class="acao" id="btnPdf">Gerar PDF</button>
+    </div>
+  </aside>
+
+  <section class="resultado">
+    <article class="cartao" id="cartao">
+      <div class="cartao-topo">
+        <img src="/img/logo-branco.png" alt="Hapvida NotreDame Intermédica">
+        <div class="titulo"><b>Tabela de Carências</b><span id="dataGerada"></span></div>
+      </div>
+      <div class="cenario"><span class="selo" id="selo">Promocional Venda</span><span class="texto" id="cenarioTexto">Sem plano atual</span></div>
+      <div id="corpo"></div>
+      <div class="notas">
+        <b>Informações importantes</b>
+        <ul id="notas"></ul>
+      </div>
+      <div class="cartao-rodape"><span>Consulte as condições contratuais e as regras vigentes da operadora.</span><span>Hapvida NotreDame Intermédica</span></div>
+    </article>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/carencias.js"></script>
+<script src="/vendor/html2canvas.min.js" defer></script>
+<script src="/vendor/jspdf.umd.min.js" defer></script>
+<script>
+(function(){
+  var C = window.CARENCIAS;
+  var estado = { situacao:'nao', origem:null, hapvida:null, meses:null };
+  var $ = function(id){ return document.getElementById(id); };
+
+  $('dataGerada').textContent = 'Simulação de ' + new Date().toLocaleDateString('pt-BR');
+  $('notas').innerHTML = C.notas.map(function(n){ return '<li>' + n + '</li>'; }).join('');
+
+  function cenario(){
+    var s = estado;
+    if (s.situacao === 'inclusao') return { selo:'Carências', texto:'Inclusão após a vigência', valores:C.padrao, comparar:false };
+    if (s.situacao === 'sim' && s.origem === 'hapvida' && s.hapvida === 'ate11') return { selo:'Hapvida para Hapvida', texto:'Até 11 meses no plano atual', migracao:C.hapvidaAte11 };
+    if (s.situacao === 'sim' && s.origem === 'hapvida' && s.hapvida === 'acima12') return { selo:'Hapvida para Hapvida', texto:'Acima de 12 meses no plano atual', valores:C.hapvidaAcima12, comparar:true };
+    if (s.situacao === 'sim' && s.origem === 'outras' && s.meses) {
+      var v = C.outrasBase.slice(); v[4] = C.outrasInternacao[s.meses];
+      return { selo:'Redução de carência', texto:'Outra operadora · +' + s.meses + ' meses de permanência', valores:v, comparar:true };
+    }
+    return { selo:'Promocional Venda', texto: s.situacao === 'sim' ? 'Sem plano atual (complete a classificação ao lado)' : 'Sem plano atual', valores:C.promocional, comparar:true };
+  }
+
+  function render(){
+    var c = cenario();
+    $('selo').textContent = c.selo;
+    $('cenarioTexto').textContent = c.texto;
+    if (c.migracao) {
+      $('corpo').innerHTML = '<div class="migracao">' + c.migracao + '</div>';
+      return;
+    }
+    var temReducao = false;
+    var linhas = C.grupos.map(function(g, i){
+      var valor = c.valores[i], reduzido = c.comparar && valor !== C.padrao[i];
+      if (reduzido) temReducao = true;
+      return '<tr><td><div class="g-titulo">' + g.titulo + '</div>' + (g.desc ? '<div class="g-desc">' + g.desc + '</div>' : '') + '</td>' +
+        '<td class="prazo"><span class="' + (reduzido ? 'reduzido' : '') + '">' + valor + '</span></td></tr>';
+    }).join('');
+    $('corpo').innerHTML = '<div class="legenda"' + (temReducao ? '' : ' hidden') + '><i></i>Prazo com redução em relação à carência padrão</div>' +
+      '<table><thead><tr><th>Cobertura</th><th>Carência</th></tr></thead><tbody>' + linhas + '</tbody></table>';
+  }
+
+  function marcar(campo, valor){
+    document.querySelectorAll('[data-campo="' + campo + '"] .op').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.valor === valor)); });
+  }
+  function atualizarPassos(){
+    var sim = estado.situacao === 'sim';
+    $('passoOrigem').hidden = !sim;
+    $('passoHapvida').hidden = !(sim && estado.origem === 'hapvida');
+    $('passoOutras').hidden = !(sim && estado.origem === 'outras');
+  }
+  document.querySelector('.painel').addEventListener('click', function(e){
+    var b = e.target.closest('.op'); if (!b) return;
+    var campo = b.parentNode.dataset.campo, valor = b.dataset.valor;
+    estado[campo] = valor; marcar(campo, valor);
+    if (campo === 'situacao' || campo === 'origem') {
+      if (campo === 'situacao') { estado.origem = null; marcar('origem', null); }
+      estado.hapvida = null; estado.meses = null; marcar('hapvida', null); marcar('meses', null);
+    }
+    atualizarPassos(); render();
+  });
+
+  // ---------- Exportacao ----------
+  var toast = $('toast'), tTimer;
+  function avisar(t){ toast.textContent = t; toast.classList.add('show'); clearTimeout(tTimer); tTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2600); }
+  function nomeArquivo(ext){
+    var c = cenario();
+    return ('carencias-' + c.selo + '-' + c.texto).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70) + '.' + ext;
+  }
+  function gerarCanvas(){
+    return html2canvas($('cartao'), {
+      scale: 2, backgroundColor: '#ffffff', useCORS: true, logging: false,
+      onclone: function(doc){ doc.getElementById('cartao').classList.add('exportando'); }
+    });
+  }
+  function gerarBlob(){ return gerarCanvas().then(function(cv){ return new Promise(function(ok){ cv.toBlob(ok, 'image/png'); }); }); }
+  function ocupado(btn, sim){ btn.disabled = sim; }
+
+  $('btnCopiar').addEventListener('click', function(){
+    var btn = this; ocupado(btn, true);
+    if (!(navigator.clipboard && window.ClipboardItem)) {
+      ocupado(btn, false); avisar('Seu navegador não permite copiar imagem. Use "Baixar imagem".'); return;
+    }
+    // O Safari exige que o ClipboardItem receba a Promise diretamente
+    navigator.clipboard.write([new ClipboardItem({ 'image/png': gerarBlob() })])
+      .then(function(){ avisar('Imagem copiada. Cole no WhatsApp com Ctrl+V.'); })
+      .catch(function(){ avisar('Não foi possível copiar. Use "Baixar imagem".'); })
+      .finally(function(){ ocupado(btn, false); });
+  });
+
+  $('btnPng').addEventListener('click', function(){
+    var btn = this; ocupado(btn, true);
+    gerarCanvas().then(function(cv){
+      var a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = nomeArquivo('png'); a.click();
+      avisar('Imagem baixada.');
+    }).catch(function(){ avisar('Não foi possível gerar a imagem.'); }).finally(function(){ ocupado(btn, false); });
+  });
+
+  $('btnPdf').addEventListener('click', function(){
+    var btn = this; ocupado(btn, true);
+    gerarCanvas().then(function(cv){
+      var jsPDF = window.jspdf.jsPDF, pdf = new jsPDF({ unit:'mm', format:'a4', orientation:'portrait' });
+      var margem = 12, largura = 210 - margem * 2, altura = cv.height * largura / cv.width;
+      if (altura > 297 - margem * 2) { altura = 297 - margem * 2; largura = cv.width * altura / cv.height; }
+      pdf.addImage(cv.toDataURL('image/jpeg', 0.9), 'JPEG', (210 - largura) / 2, margem, largura, altura);
+      pdf.save(nomeArquivo('pdf'));
+      avisar('PDF gerado.');
+    }).catch(function(){ avisar('Não foi possível gerar o PDF.'); }).finally(function(){ ocupado(btn, false); });
+  });
+
+  // Celular: compartilhamento direto (abre o WhatsApp com a imagem)
+  var podeCompartilhar = navigator.canShare && navigator.canShare({ files:[new File([''], 'x.png', { type:'image/png' })] });
+  if (podeCompartilhar && matchMedia('(pointer: coarse)').matches) {
+    $('btnCompartilhar').hidden = false;
+    $('btnCopiar').classList.remove('principal');
+    $('btnCompartilhar').addEventListener('click', function(){
+      var btn = this; ocupado(btn, true);
+      gerarBlob().then(function(blob){
+        return navigator.share({ files:[new File([blob], nomeArquivo('png'), { type:'image/png' })], title:'Tabela de Carências' });
+      }).catch(function(err){ if (err && err.name !== 'AbortError') avisar('Não foi possível compartilhar. Use "Baixar imagem".'); })
+        .finally(function(){ ocupado(btn, false); });
+    });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
