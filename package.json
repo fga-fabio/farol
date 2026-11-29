@@ -1,0 +1,7 @@
+{
+  "name": "farol",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Farol - acesso rapido aos sistemas do time de vendas"
+}

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Farol</title>
+<link rel="icon" type="image/jpeg" href="/img/favicon.jpg">
+<style>
+  :root{
+    --ink:#0B1F33; --ink-soft:#57687F;
+    --blue-deep:#0A2E5C; --blue-deep-2:#0E3A73; --blue:#1A5FBF;
+    --paper:#F5F7FA; --card:#FFFFFF; --line:#E1E7EF;
+    --orange:#FF6B00; --hover:#FFF7ED;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--paper); color:var(--ink);
+    font-family:'IBM Plex Sans', -apple-system, 'Segoe UI', Arial, sans-serif; -webkit-font-smoothing:antialiased;}
+  a{color:inherit; text-decoration:none;}
+
+  .masthead{position:sticky; top:0; z-index:50; color:#fff;
+    background:linear-gradient(180deg, var(--blue-deep) 0%, var(--blue-deep-2) 100%);
+    box-shadow:0 1px 0 rgba(255,255,255,.08) inset, 0 8px 24px rgba(10,46,92,.18);}
+  .masthead-inner{position:relative; max-width:1680px; margin:0 auto; padding:10px 16px;
+    display:flex; align-items:center; gap:12px;}
+  .masthead-logo{width:44px; height:44px; object-fit:contain; flex:none;}
+  .masthead-text h1{margin:0; font-size:22px; font-weight:700; letter-spacing:-0.01em;}
+  .masthead-text p{margin:0; font-size:11px; color:rgba(255,255,255,.7);}
+  .busca{margin-left:auto; width:260px; max-width:40vw; padding:8px 12px; border-radius:8px;
+    border:1px solid rgba(255,255,255,.3); background:rgba(255,255,255,.1); color:#fff; font-size:13px; font-family:inherit; outline:none;}
+  .busca::placeholder{color:rgba(255,255,255,.55);}
+  .busca:focus{border-color:var(--orange); background:rgba(255,255,255,.18);}
+  .btn-sair{padding:7px 16px; font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+    color:#fff; background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.35); border-radius:8px; cursor:pointer;
+    font-family:inherit; transition:background .15s ease;}
+  .btn-sair:hover{background:rgba(255,255,255,.22);}
+
+  .quicknav{max-width:1680px; margin:0 auto; padding:0 16px; display:grid; grid-template-columns:repeat(4,1fr); gap:22px;
+    border-top:1px solid rgba(255,255,255,.08);}
+  .quicknav a{display:flex; align-items:center; gap:8px; padding:12px 14px; font-size:13px; font-weight:600;
+    text-transform:uppercase; letter-spacing:.06em; color:rgba(255,255,255,.75); white-space:nowrap;
+    border-bottom:2px solid transparent; transition:color .15s ease, border-color .15s ease;}
+  .quicknav a:hover, .quicknav a.active{color:#fff; border-bottom-color:var(--orange);}
+  .dot{width:10px; height:10px; border-radius:2px 8px 2px 8px; flex:none; background:var(--orange);}
+
+  main{max-width:1680px; margin:0 auto; padding:20px 16px 80px;
+    display:grid; grid-template-columns:repeat(4,1fr); gap:22px; align-items:start;}
+  .section{scroll-margin-top:140px;}
+  .section-head{display:flex; flex-direction:column; gap:4px; padding-bottom:8px; margin-bottom:10px; border-bottom:1px solid var(--line);}
+  .head-row{display:flex; align-items:center; gap:8px;}
+  .petal{width:10px; height:10px; border-radius:2px 8px 2px 8px; flex:none; background:var(--blue-deep);}
+  .section-head h2{font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; margin:0;}
+  .count{margin-left:auto; font-size:11px; color:var(--ink-soft);}
+  .desc{font-size:12.5px; color:var(--ink-soft); margin:0;}
+
+  .grid{display:flex; flex-direction:column; gap:9px;}
+  .card{display:flex; align-items:center; gap:10px; background:var(--card); border:1px solid var(--line);
+    border-left:4px solid var(--blue-deep); border-radius:8px; padding:11px 12px;
+    transition:transform .16s ease, box-shadow .16s ease, background .16s ease;
+    opacity:0; transform:translateX(-10px); animation:slide-in .4s ease forwards;}
+  .card:hover, .card:focus-visible{transform:translateX(4px); box-shadow:0 6px 20px rgba(10,46,92,.10); background:var(--hover);}
+  .card:focus-visible{outline:2px solid var(--blue); outline-offset:2px;}
+  .badge{width:32px; height:32px; border-radius:7px; flex:none; display:flex; align-items:center; justify-content:center;
+    background:#EAF1FB; color:var(--blue-deep); font-size:12px; font-weight:700;}
+  .card-body{display:flex; flex-direction:column; gap:1px; min-width:0;}
+  .card-title{font-size:13.5px; font-weight:600; line-height:1.3;}
+  .card-url{font-size:10.5px; color:var(--ink-soft); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .card-note{font-size:10px; color:var(--ink-soft); opacity:.75; font-style:italic;}
+  .card-arrow{margin-left:auto; flex:none; opacity:.35; transition:transform .16s ease, opacity .16s ease;}
+  .card:hover .card-arrow{opacity:.9; transform:translate(2px,-2px);}
+  .vazio{font-size:12px; color:var(--ink-soft); padding:8px 2px;}
+  @keyframes slide-in{to{opacity:1; transform:translateX(0);}}
+
+  footer{text-align:center; font-size:10.5px; color:var(--ink-soft); padding:0 16px 30px; letter-spacing:.04em;}
+
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;} .card{animation:none; opacity:1; transform:none;}}
+  @media (max-width:980px){
+    main{grid-template-columns:repeat(2,1fr);}
+    .quicknav{grid-template-columns:repeat(2,1fr); gap:0;}
+  }
+  @media (max-width:640px){
+    .masthead-inner{flex-wrap:wrap; gap:8px;}
+    .masthead-logo{width:34px; height:34px;}
+    .masthead-text h1{font-size:17px;}
+    .busca{order:3; width:100%; max-width:none; margin-left:0;}
+    .btn-sair{margin-left:auto; padding:6px 12px; font-size:11px;}
+    .quicknav a{padding:10px 8px; font-size:11.5px;}
+    main{grid-template-columns:1fr; gap:30px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <img class="masthead-logo" src="/img/logo-simbolo.png" alt="Hapvida NotreDame Intermédica">
+    <div class="masthead-text">
+      <h1>Farol</h1>
+      <p>Acesso rápido aos sistemas do dia a dia</p>
+    </div>
+    <input id="busca" class="busca" type="search" placeholder="Buscar sistema..." aria-label="Buscar sistema">
+    <form method="POST" action="/api/logout" style="margin:0"><button type="submit" class="btn-sair">Sair</button></form>
+  </div>
+  <nav class="quicknav" id="quicknav"></nav>
+</header>
+
+<main id="app"></main>
+<footer>Hapvida NotreDame Intermédica &copy; 2026 · Uso interno</footer>
+
+<script src="/links.js"></script>
+<script>
+(function(){
+  var secoes = window.FAROL_SECOES || [];
+  var nav = document.getElementById('quicknav');
+  var app = document.getElementById('app');
+  var seta = '<svg class="card-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>';
+
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function iniciais(t){ return t.split(/\s+/).filter(Boolean).slice(0,2).map(function(p){ return p[0]; }).join('').toUpperCase(); }
+  function dominio(u){ try { return new URL(u).hostname.replace(/^www\./,''); } catch(e){ return u; } }
+
+  secoes.forEach(function(s){
+    nav.insertAdjacentHTML('beforeend', '<a href="#' + esc(s.id) + '"><span class="dot"></span>' + esc(s.titulo) + '</a>');
+    var cards = s.links.map(function(l, i){
+      return '<a class="card" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer" style="animation-delay:' + (i * 0.04) + 's" data-busca="' + esc((l.titulo + ' ' + (l.nota || '') + ' ' + l.url).toLowerCase()) + '">' +
+        '<span class="badge">' + esc(iniciais(l.titulo)) + '</span>' +
+        '<span class="card-body"><span class="card-title">' + esc(l.titulo) + '</span>' +
+        '<span class="card-url">' + esc(dominio(l.url)) + '</span>' +
+        (l.nota ? '<span class="card-note">' + esc(l.nota) + '</span>' : '') +
+        '</span>' + seta + '</a>';
+    }).join('');
+    app.insertAdjacentHTML('beforeend',
+      '<section class="section" id="' + esc(s.id) + '">' +
+        '<div class="section-head"><div class="head-row"><span class="petal"></span><h2>' + esc(s.titulo) + '</h2>' +
+        '<span class="count">' + s.links.length + ' acessos</span></div>' +
+        (s.descricao ? '<p class="desc">' + esc(s.descricao) + '</p>' : '') + '</div>' +
+        '<div class="grid">' + cards + '</div><div class="vazio" hidden>Nenhum resultado.</div>' +
+      '</section>');
+  });
+
+  // Destaque do menu conforme a rolagem
+  var links = nav.querySelectorAll('a'), porId = {};
+  links.forEach(function(a){ porId[a.getAttribute('href').slice(1)] = a; });
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting && porId[e.target.id]) {
+        links.forEach(function(x){ x.classList.remove('active'); });
+        porId[e.target.id].classList.add('active');
+      }
+    });
+  }, {rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('.section').forEach(function(s){ obs.observe(s); });
+
+  // Busca
+  document.getElementById('busca').addEventListener('input', function(){
+    var q = this.value.trim().toLowerCase();
+    document.querySelectorAll('.section').forEach(function(sec){
+      var visiveis = 0;
+      sec.querySelectorAll('.card').forEach(function(c){
+        var ok = !q || c.getAttribute('data-busca').indexOf(q) !== -1;
+        c.style.display = ok ? '' : 'none';
+        if (ok) visiveis++;
+      });
+      sec.querySelector('.vazio').hidden = visiveis > 0;
+    });
+  });
+})();
+</script>
+</body>
+</html>
