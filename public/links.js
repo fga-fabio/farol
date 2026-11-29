@@ -1,42 +1,52 @@
 // =====================================================================
 //  FAROL - CADASTRO DE LINKS
 //  Para incluir, remover ou alterar um acesso, edite somente este arquivo.
-//  Cada item: { titulo, url, nota (opcional) }
+//  Tipos de secao: 'links' (padrao) ou 'videos'.
+//  Item: { titulo, url, nota (opcional) }
+//  Obs.: os links da area de GESTAO ficam em api/gestao.js (protegidos por senha).
 // =====================================================================
 
 window.FAROL_SECOES = [
   {
-    id: 'vendas',
-    titulo: 'Vendas',
-    descricao: 'Ferramentas de venda e proposta',
-    links: [
-      { titulo: 'Link de exemplo 1', url: 'https://exemplo.com', nota: 'Substituir pelo link real' },
-      { titulo: 'Link de exemplo 2', url: 'https://exemplo.com' },
-    ],
-  },
-  {
     id: 'sistemas',
     titulo: 'Sistemas',
-    descricao: 'Sistemas corporativos do dia a dia',
+    descricao: 'Ferramentas de venda do dia a dia',
     links: [
-      { titulo: 'Link de exemplo 1', url: 'https://exemplo.com' },
-      { titulo: 'Link de exemplo 2', url: 'https://exemplo.com' },
+      { titulo: 'Painel', url: 'https://app2.paineldocorretor.com.br/conta/entrar' },
+      { titulo: 'Cotador', url: 'https://cotador-hapon.vercel.app/' },
     ],
   },
   {
-    id: 'promotor',
-    titulo: 'Promotor',
-    descricao: 'Rotina, metas e acompanhamento',
+    id: 'rede',
+    titulo: 'Rede',
+    descricao: 'Consulta de rede credenciada',
     links: [
-      { titulo: 'Link de exemplo 1', url: 'https://exemplo.com' },
+      { titulo: 'Rede Saúde', url: 'https://rede-six.vercel.app/' },
+      { titulo: 'Rede Odonto', url: 'https://redecredenciada-odonto.netlify.app/' },
     ],
   },
   {
     id: 'conhecimento',
-    titulo: 'Conhecimento',
-    descricao: 'Materiais, treinamentos e regras de comercialização',
+    titulo: 'Base do Conhecimento',
+    descricao: 'Produtos, treinamento e regras de comercialização',
     links: [
-      { titulo: 'Link de exemplo 1', url: 'https://exemplo.com' },
+      { titulo: 'NotreDame', url: 'https://central-notredamesaude.netlify.app/' },
+      { titulo: 'Treinamento', url: '/treinamento.html', interno: true },
+      { titulo: 'Tabela de Preço Original', url: 'https://drive.google.com/drive/folders/1a-AxbjNOXg2mAsg1BflJOWZCKS5W0bpd', nota: 'Pasta no Google Drive' },
+      { titulo: 'Condições Gerais', url: 'https://drive.google.com/drive/folders/1rk6GqyPE5gx6os8_O4cprdCuKz4fCh0Y', nota: 'Pasta no Google Drive' },
+    ],
+  },
+  {
+    id: 'videos',
+    titulo: 'Vídeos',
+    descricao: 'Para enviar ao cliente durante o atendimento',
+    tipo: 'videos',
+    links: [
+      { titulo: 'Quem somos', url: 'https://www.youtube.com/watch?v=yhJTiTSEpvI' },
+      { titulo: 'Unidades em São Paulo', url: 'https://www.youtube.com/watch?v=MgZPIxRLeM0' },
+      { titulo: 'Unidade Barra Funda', url: 'https://www.youtube.com/watch?v=UYX6-VFCmSM' },
+      { titulo: 'Gestante', url: 'https://www.youtube.com/watch?v=6IXtODC3nFM' },
+      { titulo: 'Parceria Roche', url: 'https://www.youtube.com/watch?v=1irh86lrPlw' },
     ],
   },
 ];

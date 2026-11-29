@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Farol | Treinamento Comercial</title>
+<link rel="icon" type="image/jpeg" href="/img/favicon.jpg">
+<style>
+  :root{
+    --ink:#0B1F33; --ink-soft:#57687F;
+    --blue-deep:#0A2E5C; --blue-deep-2:#0E3A73; --blue:#1A5FBF;
+    --paper:#F5F7FA; --card:#FFFFFF; --line:#E1E7EF; --orange:#FF6B00;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--paper); color:var(--ink);
+    font-family:'IBM Plex Sans', -apple-system, 'Segoe UI', Arial, sans-serif; -webkit-font-smoothing:antialiased;}
+  a{color:inherit; text-decoration:none;}
+
+  .masthead{position:sticky; top:0; z-index:50; color:#fff;
+    background:linear-gradient(180deg, var(--blue-deep) 0%, var(--blue-deep-2) 100%);
+    box-shadow:0 8px 24px rgba(10,46,92,.18);}
+  .masthead-inner{max-width:1500px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; gap:12px;}
+  .masthead-logo{width:40px; height:40px; object-fit:contain; flex:none;}
+  .masthead-text h1{margin:0; font-size:19px; font-weight:700;}
+  .masthead-text p{margin:0; font-size:11px; color:rgba(255,255,255,.7);}
+  .acoes{margin-left:auto; display:flex; gap:8px; align-items:center;}
+  .busca{width:240px; padding:8px 12px; border-radius:8px; border:1px solid rgba(255,255,255,.3);
+    background:rgba(255,255,255,.1); color:#fff; font-size:13px; font-family:inherit; outline:none;}
+  .busca::placeholder{color:rgba(255,255,255,.55);}
+  .busca:focus{border-color:var(--orange); background:rgba(255,255,255,.18);}
+  .btn{padding:8px 14px; font-size:12px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; white-space:nowrap;
+    color:#fff; background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.35); border-radius:8px; cursor:pointer; font-family:inherit;}
+  .btn:hover{background:rgba(255,255,255,.22);}
+  .btn.laranja{background:var(--orange); border-color:var(--orange);}
+  .btn.laranja:hover{background:#e05e00;}
+
+  .layout{max-width:1500px; margin:0 auto; padding:20px 16px 80px; display:grid; grid-template-columns:260px 1fr; gap:28px; align-items:start;}
+  .indice{position:sticky; top:84px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px;}
+  .indice h2{font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); margin:6px 8px 8px;}
+  .indice a{display:flex; justify-content:space-between; gap:8px; padding:8px 10px; border-radius:7px; font-size:13px; font-weight:500;
+    border-left:3px solid transparent;}
+  .indice a span{color:var(--ink-soft); font-size:11px; flex:none;}
+  .indice a:hover{background:#FFF7ED;}
+  .indice a.active{background:#EAF1FB; border-left-color:var(--orange); font-weight:600;}
+
+  .capitulo{scroll-margin-top:84px; margin-bottom:34px;}
+  .capitulo-head{display:flex; align-items:center; gap:8px; padding-bottom:8px; margin-bottom:14px; border-bottom:1px solid var(--line);}
+  .petal{width:10px; height:10px; border-radius:2px 8px 2px 8px; background:var(--orange); flex:none;}
+  .capitulo-head h2{margin:0; font-size:14px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;}
+  .capitulo-head span{margin-left:auto; font-size:11px; color:var(--ink-soft);}
+  .slides{display:grid; grid-template-columns:repeat(2, 1fr); gap:16px;}
+  .slide{position:relative; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; cursor:zoom-in;
+    padding:0; display:block; width:100%; transition:box-shadow .16s ease, transform .16s ease;}
+  .slide:hover{box-shadow:0 8px 24px rgba(10,46,92,.14); transform:translateY(-2px);}
+  .slide:focus-visible{outline:2px solid var(--blue); outline-offset:2px;}
+  .slide img{display:block; width:100%; aspect-ratio:16/9; object-fit:contain; background:#fff;}
+  .slide .num{position:absolute; left:8px; bottom:8px; background:rgba(11,31,51,.72); color:#fff; font-size:10.5px; font-weight:600;
+    padding:3px 7px; border-radius:5px;}
+  .sem-resultado{font-size:14px; color:var(--ink-soft); padding:30px 0;}
+
+  .lightbox{position:fixed; inset:0; z-index:200; background:rgba(5,15,30,.94); display:flex; align-items:center; justify-content:center; padding:56px 64px;}
+  .lightbox[hidden]{display:none;}
+  .lightbox img{max-width:100%; max-height:100%; border-radius:6px; background:#fff;}
+  .lb-btn{position:absolute; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); color:#fff; border-radius:50%;
+    width:44px; height:44px; font-size:22px; cursor:pointer; display:flex; align-items:center; justify-content:center; font-family:inherit;}
+  .lb-btn:hover{background:rgba(255,255,255,.25);}
+  .lb-prev{left:12px; top:50%; transform:translateY(-50%);}
+  .lb-next{right:12px; top:50%; transform:translateY(-50%);}
+  .lb-fechar{right:12px; top:12px; font-size:18px;}
+  .lb-info{position:absolute; top:20px; left:20px; color:rgba(255,255,255,.8); font-size:12.5px; letter-spacing:.03em;}
+
+  footer{text-align:center; font-size:10.5px; color:var(--ink-soft); padding:0 16px 30px;}
+
+  @media (max-width:980px){
+    .layout{grid-template-columns:1fr;}
+    .indice{position:static; display:flex; overflow-x:auto; gap:6px; padding:8px;}
+    .indice h2{display:none;}
+    .indice a{white-space:nowrap; flex:none; border-left:none; border-bottom:3px solid transparent;}
+    .indice a.active{border-bottom-color:var(--orange);}
+  }
+  @media (max-width:640px){
+    .masthead-inner{flex-wrap:wrap;}
+    .acoes{width:100%; margin-left:0;}
+    .busca{flex:1; width:auto; min-width:0;}
+    .btn.baixar{display:none;}
+    .slides{grid-template-columns:1fr;}
+    .lightbox{padding:56px 8px;}
+    .lb-prev,.lb-next{top:auto; bottom:12px; transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a href="/"><img class="masthead-logo" src="/img/logo-simbolo.png" alt="Voltar ao Farol"></a>
+    <div class="masthead-text">
+      <h1>Treinamento Comercial</h1>
+      <p>PF / SS / PME · Novembro 2026</p>
+    </div>
+    <div class="acoes">
+      <input id="busca" class="busca" type="search" placeholder="Buscar no treinamento..." aria-label="Buscar no treinamento">
+      <a class="btn baixar" href="/treinamento/treinamento-hapvida-corretor-11-2026.pdf" download>Baixar PDF</a>
+      <a class="btn laranja" href="/">Voltar</a>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="indice" id="indice"><h2>Capítulos</h2></nav>
+  <main id="conteudo"></main>
+</div>
+<footer>Material de uso interno do time comercial · Hapvida NotreDame Intermédica &copy; 2026</footer>
+
+<div class="lightbox" id="lb" hidden role="dialog" aria-modal="true" aria-label="Slide ampliado">
+  <div class="lb-info" id="lbInfo"></div>
+  <button class="lb-btn lb-fechar" id="lbFechar" aria-label="Fechar">&#10005;</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Slide anterior">&#8249;</button>
+  <img id="lbImg" alt="">
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Próximo slide">&#8250;</button>
+</div>
+
+<script src="/treinamento/dados.js"></script>
+<script>
+(function(){
+  var D = window.TREINAMENTO, indice = document.getElementById('indice'), conteudo = document.getElementById('conteudo');
+  var pad = function(n){ return (n < 10 ? '0' : '') + n; };
+  var src = function(n){ return '/treinamento/slides/' + pad(n) + '.webp'; };
+  var capDe = {};
+
+  D.capitulos.forEach(function(c, ci){
+    var id = 'cap' + (ci + 1), qtd = c.ate - c.de + 1, html = '';
+    indice.insertAdjacentHTML('beforeend', '<a href="#' + id + '">' + c.titulo + '<span>' + qtd + '</span></a>');
+    for (var n = c.de; n <= c.ate; n++) {
+      capDe[n] = c.titulo;
+      html += '<button class="slide" data-n="' + n + '" aria-label="Ampliar slide ' + n + '">' +
+        '<img src="' + src(n) + '" loading="lazy" decoding="async" alt="Slide ' + n + ' - ' + c.titulo + '">' +
+        '<span class="num">' + n + ' / 96</span></button>';
+    }
+    conteudo.insertAdjacentHTML('beforeend',
+      '<section class="capitulo" id="' + id + '"><div class="capitulo-head"><span class="petal"></span><h2>' + c.titulo +
+      '</h2><span class="cont">' + qtd + ' slides</span></div><div class="slides">' + html + '</div></section>');
+  });
+  conteudo.insertAdjacentHTML('beforeend', '<div class="sem-resultado" id="semRes" hidden>Nenhum slide encontrado para essa busca.</div>');
+
+  // Capitulo ativo no indice
+  var links = indice.querySelectorAll('a'), porId = {};
+  links.forEach(function(a){ porId[a.getAttribute('href').slice(1)] = a; });
+  var obs = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (e.isIntersecting) { links.forEach(function(x){ x.classList.remove('active'); }); porId[e.target.id].classList.add('active'); }
+    });
+  }, {rootMargin:'-30% 0px -65% 0px'});
+  document.querySelectorAll('.capitulo').forEach(function(s){ obs.observe(s); });
+
+  // Busca no texto dos slides
+  var norm = function(s){ return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
+  var textos = D.textos.map(function(t, i){ return norm(t + ' ' + (capDe[i + 1] || '')); });
+  document.getElementById('busca').addEventListener('input', function(){
+    var q = norm(this.value.trim()), total = 0;
+    document.querySelectorAll('.capitulo').forEach(function(sec){
+      var vis = 0;
+      sec.querySelectorAll('.slide').forEach(function(s){
+        var ok = !q || textos[+s.dataset.n - 1].indexOf(q) !== -1;
+        s.style.display = ok ? '' : 'none'; if (ok) vis++;
+      });
+      sec.style.display = vis ? '' : 'none'; total += vis;
+    });
+    document.getElementById('semRes').hidden = total > 0;
+  });
+
+  // Visualizacao ampliada
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbInfo = document.getElementById('lbInfo'), atual = 1;
+  function visiveis(){ return [].slice.call(document.querySelectorAll('.slide')).filter(function(s){ return s.style.display !== 'none' && s.closest('.capitulo').style.display !== 'none'; }).map(function(s){ return +s.dataset.n; }); }
+  function abrir(n){ atual = n; lbImg.src = src(n); lbImg.alt = 'Slide ' + n; lbInfo.textContent = capDe[n] + ' · ' + n + ' / 96'; lb.hidden = false; document.body.style.overflow = 'hidden'; }
+  function fechar(){ lb.hidden = true; document.body.style.overflow = ''; }
+  function mover(d){ var v = visiveis(), i = v.indexOf(atual) + d; if (i >= 0 && i < v.length) abrir(v[i]); }
+  conteudo.addEventListener('click', function(e){ var s = e.target.closest('.slide'); if (s) abrir(+s.dataset.n); });
+  document.getElementById('lbFechar').onclick = fechar;
+  document.getElementById('lbPrev').onclick = function(){ mover(-1); };
+  document.getElementById('lbNext').onclick = function(){ mover(1); };
+  lb.addEventListener('click', function(e){ if (e.target === lb) fechar(); });
+  document.addEventListener('keydown', function(e){
+    if (lb.hidden) return;
+    if (e.key === 'Escape') fechar(); if (e.key === 'ArrowLeft') mover(-1); if (e.key === 'ArrowRight') mover(1);
+  });
+  var x0 = null;
+  lb.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+  lb.addEventListener('touchend', function(e){ if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) mover(dx < 0 ? 1 : -1); x0 = null; });
+})();
+</script>
+</body>
+</html>

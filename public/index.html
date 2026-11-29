@@ -18,12 +18,12 @@
   body{margin:0; background:var(--paper); color:var(--ink);
     font-family:'IBM Plex Sans', -apple-system, 'Segoe UI', Arial, sans-serif; -webkit-font-smoothing:antialiased;}
   a{color:inherit; text-decoration:none;}
+  button{font-family:inherit;}
 
   .masthead{position:sticky; top:0; z-index:50; color:#fff;
     background:linear-gradient(180deg, var(--blue-deep) 0%, var(--blue-deep-2) 100%);
     box-shadow:0 1px 0 rgba(255,255,255,.08) inset, 0 8px 24px rgba(10,46,92,.18);}
-  .masthead-inner{position:relative; max-width:1680px; margin:0 auto; padding:10px 16px;
-    display:flex; align-items:center; gap:12px;}
+  .masthead-inner{max-width:1680px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; gap:12px;}
   .masthead-logo{width:44px; height:44px; object-fit:contain; flex:none;}
   .masthead-text h1{margin:0; font-size:22px; font-weight:700; letter-spacing:-0.01em;}
   .masthead-text p{margin:0; font-size:11px; color:rgba(255,255,255,.7);}
@@ -32,56 +32,89 @@
   .busca::placeholder{color:rgba(255,255,255,.55);}
   .busca:focus{border-color:var(--orange); background:rgba(255,255,255,.18);}
 
-  .quicknav{max-width:1680px; margin:0 auto; padding:0 16px; display:grid; grid-template-columns:repeat(4,1fr); gap:22px;
+  .quicknav{max-width:1680px; margin:0 auto; padding:0 16px; display:grid; grid-template-columns:repeat(5,1fr); gap:18px;
     border-top:1px solid rgba(255,255,255,.08);}
-  .quicknav a{display:flex; align-items:center; gap:8px; padding:12px 14px; font-size:13px; font-weight:600;
+  .quicknav a{display:flex; align-items:center; gap:8px; padding:12px 10px; font-size:12.5px; font-weight:600;
     text-transform:uppercase; letter-spacing:.06em; color:rgba(255,255,255,.75); white-space:nowrap;
     border-bottom:2px solid transparent; transition:color .15s ease, border-color .15s ease;}
   .quicknav a:hover, .quicknav a.active{color:#fff; border-bottom-color:var(--orange);}
   .dot{width:10px; height:10px; border-radius:2px 8px 2px 8px; flex:none; background:var(--orange);}
 
-  main{max-width:1680px; margin:0 auto; padding:20px 16px 80px;
-    display:grid; grid-template-columns:repeat(4,1fr); gap:22px; align-items:start;}
-  .section{scroll-margin-top:140px;}
+  main{max-width:1680px; margin:0 auto; padding:20px 16px 60px;
+    display:grid; grid-template-columns:repeat(5,1fr); gap:20px; align-items:start;}
+  .section{scroll-margin-top:140px; min-width:0;}
   .section-head{display:flex; flex-direction:column; gap:4px; padding-bottom:8px; margin-bottom:10px; border-bottom:1px solid var(--line);}
   .head-row{display:flex; align-items:center; gap:8px;}
   .petal{width:10px; height:10px; border-radius:2px 8px 2px 8px; flex:none; background:var(--blue-deep);}
   .section-head h2{font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; margin:0;}
-  .count{margin-left:auto; font-size:11px; color:var(--ink-soft);}
+  .count{margin-left:auto; font-size:11px; color:var(--ink-soft); white-space:nowrap;}
   .desc{font-size:12.5px; color:var(--ink-soft); margin:0;}
+  .cadeado{width:13px; height:13px; color:var(--ink-soft);}
 
   .grid{display:flex; flex-direction:column; gap:9px;}
   .card{display:flex; align-items:center; gap:10px; background:var(--card); border:1px solid var(--line);
-    border-left:4px solid var(--blue-deep); border-radius:8px; padding:11px 12px;
+    border-left:4px solid var(--blue-deep); border-radius:8px; padding:11px 12px; min-width:0;
     transition:transform .16s ease, box-shadow .16s ease, background .16s ease;
     opacity:0; transform:translateX(-10px); animation:slide-in .4s ease forwards;}
-  .card:hover, .card:focus-visible{transform:translateX(4px); box-shadow:0 6px 20px rgba(10,46,92,.10); background:var(--hover);}
+  a.card:hover, a.card:focus-visible{transform:translateX(4px); box-shadow:0 6px 20px rgba(10,46,92,.10); background:var(--hover);}
   .card:focus-visible{outline:2px solid var(--blue); outline-offset:2px;}
   .badge{width:32px; height:32px; border-radius:7px; flex:none; display:flex; align-items:center; justify-content:center;
     background:#EAF1FB; color:var(--blue-deep); font-size:12px; font-weight:700;}
-  .card-body{display:flex; flex-direction:column; gap:1px; min-width:0;}
+  .card-body{display:flex; flex-direction:column; gap:1px; min-width:0; flex:1;}
   .card-title{font-size:13.5px; font-weight:600; line-height:1.3;}
   .card-url{font-size:10.5px; color:var(--ink-soft); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
-  .card-note{font-size:10px; color:var(--ink-soft); opacity:.75; font-style:italic;}
+  .card-note{font-size:10px; color:var(--ink-soft); opacity:.8; font-style:italic;}
   .card-arrow{margin-left:auto; flex:none; opacity:.35; transition:transform .16s ease, opacity .16s ease;}
-  .card:hover .card-arrow{opacity:.9; transform:translate(2px,-2px);}
+  a.card:hover .card-arrow{opacity:.9; transform:translate(2px,-2px);}
+
+  /* Videos */
+  .card.video{border-left-color:var(--orange); padding:8px 8px 8px 8px;}
+  .card.video:hover{box-shadow:0 6px 20px rgba(10,46,92,.10);}
+  .thumb.play{display:flex; align-items:center; justify-content:center; color:#fff; background:var(--orange); font-size:12px;}
+  .thumb{width:64px; height:36px; border-radius:5px; flex:none; object-fit:cover; background:#E9EEF5; display:block;}
+  .video-acoes{display:flex; gap:2px; flex:none; margin-left:auto;}
+  .icone{width:28px; height:28px; border-radius:6px; border:none; background:transparent; color:var(--ink-soft);
+    display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:.55; transition:opacity .15s, background .15s, color .15s;}
+  .icone:hover, .icone:focus-visible{opacity:1; background:#EAF1FB; color:var(--blue-deep);}
+  .icone:focus-visible{outline:2px solid var(--blue); outline-offset:1px;}
+  .icone.ok{opacity:1; color:#13804B; background:#E7F6EE;}
+
+  /* Gestao */
+  .lock-box{background:var(--card); border:1px dashed #C9D4E3; border-radius:8px; padding:14px 12px;}
+  .lock-box p{margin:0 0 10px; font-size:12px; color:var(--ink-soft);}
+  .lock-row{display:flex; gap:6px;}
+  .lock-row input{flex:1; min-width:0; padding:8px 10px; border:1px solid var(--line); border-radius:7px; font-size:13px; font-family:inherit; outline:none;}
+  .lock-row input:focus{border-color:var(--orange);}
+  .lock-row button{padding:8px 12px; border:none; border-radius:7px; background:var(--orange); color:#fff; font-size:12px; font-weight:700;
+    letter-spacing:.04em; cursor:pointer;}
+  .lock-row button:hover{background:#e05e00;}
+  .lock-row button:disabled{opacity:.6; cursor:wait;}
+  .lock-msg{min-height:14px; margin-top:6px; font-size:11px; font-weight:600; color:#C0392B;}
+  .sair-gestao{background:none; border:none; padding:6px 2px 0; font-size:11px; color:var(--ink-soft); cursor:pointer; text-decoration:underline;}
+
   .vazio{font-size:12px; color:var(--ink-soft); padding:8px 2px;}
+  .toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px); background:var(--ink); color:#fff; font-size:13px;
+    padding:10px 16px; border-radius:8px; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:100;}
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
   @keyframes slide-in{to{opacity:1; transform:translateX(0);}}
 
   footer{text-align:center; font-size:10.5px; color:var(--ink-soft); padding:0 16px 30px; letter-spacing:.04em;}
 
   @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;} .card{animation:none; opacity:1; transform:none;}}
+  @media (max-width:1280px){ main{grid-template-columns:repeat(3,1fr);} }
   @media (max-width:980px){
     main{grid-template-columns:repeat(2,1fr);}
-    .quicknav{grid-template-columns:repeat(2,1fr); gap:0;}
+    .quicknav{display:flex; overflow-x:auto; gap:0;}
+    .quicknav a{flex:none;}
   }
   @media (max-width:640px){
     .masthead-inner{flex-wrap:wrap; gap:8px;}
     .masthead-logo{width:34px; height:34px;}
     .masthead-text h1{font-size:17px;}
     .busca{order:3; width:100%; max-width:none; margin-left:0;}
-    .quicknav a{padding:10px 8px; font-size:11.5px;}
+    .quicknav a{padding:10px 10px; font-size:11.5px;}
     main{grid-template-columns:1fr; gap:30px;}
+    .icone{width:34px; height:34px; opacity:.7;}
   }
 </style>
 </head>
@@ -101,48 +134,127 @@
 
 <main id="app"></main>
 <footer>Hapvida NotreDame Intermédica &copy; 2026 · Uso interno</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="/links.js"></script>
 <script>
 (function(){
   var secoes = window.FAROL_SECOES || [];
-  var nav = document.getElementById('quicknav');
-  var app = document.getElementById('app');
-  var seta = '<svg class="card-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>';
+  var nav = document.getElementById('quicknav'), app = document.getElementById('app');
+  var SVG_SETA = '<svg class="card-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>';
+  var SVG_COPIAR = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+  var SVG_OK = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+  var SVG_ABRIR = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M10 14L21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>';
+  var SVG_CADEADO = '<svg class="cadeado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-  function iniciais(t){ return t.split(/\s+/).filter(Boolean).slice(0,2).map(function(p){ return p[0]; }).join('').toUpperCase(); }
-  function dominio(u){ try { return new URL(u).hostname.replace(/^www\./,''); } catch(e){ return u; } }
+  function iniciais(t){ return t.split(/[\s-]+/).filter(Boolean).slice(0,2).map(function(p){ return p[0]; }).join('').toUpperCase(); }
+  function dominio(u){ if (u.charAt(0) === '/') return 'Farol'; try { return new URL(u).hostname.replace(/^www\./,''); } catch(e){ return u; } }
+  function idYoutube(u){ var m = u.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/); return m ? m[1] : ''; }
+  function plural(n, s){ return n + ' ' + s + (n === 1 ? '' : 's'); }
 
+  function cardLink(l, i){
+    var externo = !l.interno;
+    return '<a class="card" href="' + esc(l.url) + '"' + (externo ? ' target="_blank" rel="noopener noreferrer"' : '') +
+      ' style="animation-delay:' + (i * 0.04) + 's" data-busca="' + esc((l.titulo + ' ' + (l.nota || '')).toLowerCase()) + '">' +
+      '<span class="badge">' + esc(iniciais(l.titulo)) + '</span>' +
+      '<span class="card-body"><span class="card-title">' + esc(l.titulo) + '</span>' +
+      '<span class="card-url">' + esc(dominio(l.url)) + '</span>' +
+      (l.nota ? '<span class="card-note">' + esc(l.nota) + '</span>' : '') + '</span>' + SVG_SETA + '</a>';
+  }
+
+  function cardVideo(l, i){
+    var id = idYoutube(l.url);
+    return '<div class="card video" style="animation-delay:' + (i * 0.04) + 's" data-busca="' + esc((l.titulo + ' video').toLowerCase()) + '">' +
+      (id ? '<img class="thumb" src="https://i.ytimg.com/vi/' + id + '/mqdefault.jpg" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;thumb play&quot;>&#9654;</span>\'">' : '') +
+      '<span class="card-body"><span class="card-title">' + esc(l.titulo) + '</span><span class="card-url">YouTube</span></span>' +
+      '<span class="video-acoes">' +
+        '<button type="button" class="icone copiar" data-url="' + esc(l.url) + '" title="Copiar link" aria-label="Copiar link do vídeo ' + esc(l.titulo) + '">' + SVG_COPIAR + '</button>' +
+        '<a class="icone" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer" title="Ir para a página" aria-label="Abrir vídeo ' + esc(l.titulo) + ' no YouTube">' + SVG_ABRIR + '</a>' +
+      '</span></div>';
+  }
+
+  function secaoHtml(s, corpo, contagem, extraTitulo){
+    return '<section class="section" id="' + esc(s.id) + '">' +
+      '<div class="section-head"><div class="head-row"><span class="petal"></span><h2>' + esc(s.titulo) + '</h2>' + (extraTitulo || '') +
+      '<span class="count" data-count>' + contagem + '</span></div>' +
+      (s.descricao ? '<p class="desc">' + esc(s.descricao) + '</p>' : '') + '</div>' +
+      '<div class="grid">' + corpo + '</div><div class="vazio" hidden>Nenhum resultado.</div></section>';
+  }
+
+  // Secoes publicas
   secoes.forEach(function(s){
     nav.insertAdjacentHTML('beforeend', '<a href="#' + esc(s.id) + '"><span class="dot"></span>' + esc(s.titulo) + '</a>');
-    var cards = s.links.map(function(l, i){
-      return '<a class="card" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer" style="animation-delay:' + (i * 0.04) + 's" data-busca="' + esc((l.titulo + ' ' + (l.nota || '') + ' ' + l.url).toLowerCase()) + '">' +
-        '<span class="badge">' + esc(iniciais(l.titulo)) + '</span>' +
-        '<span class="card-body"><span class="card-title">' + esc(l.titulo) + '</span>' +
-        '<span class="card-url">' + esc(dominio(l.url)) + '</span>' +
-        (l.nota ? '<span class="card-note">' + esc(l.nota) + '</span>' : '') +
-        '</span>' + seta + '</a>';
-    }).join('');
-    app.insertAdjacentHTML('beforeend',
-      '<section class="section" id="' + esc(s.id) + '">' +
-        '<div class="section-head"><div class="head-row"><span class="petal"></span><h2>' + esc(s.titulo) + '</h2>' +
-        '<span class="count">' + s.links.length + (s.links.length === 1 ? ' acesso' : ' acessos') + '</span></div>' +
-        (s.descricao ? '<p class="desc">' + esc(s.descricao) + '</p>' : '') + '</div>' +
-        '<div class="grid">' + cards + '</div><div class="vazio" hidden>Nenhum resultado.</div>' +
-      '</section>');
+    var ehVideo = s.tipo === 'videos';
+    var corpo = s.links.map(ehVideo ? cardVideo : cardLink).join('');
+    app.insertAdjacentHTML('beforeend', secaoHtml(s, corpo, plural(s.links.length, ehVideo ? 'vídeo' : 'acesso')));
   });
 
-  // Destaque do menu conforme a rolagem
+  // Secao Gestao (links vem do servidor somente apos senha)
+  var gestao = { id:'gestao', titulo:'Gestão', descricao:'Área restrita à liderança' };
+  nav.insertAdjacentHTML('beforeend', '<a href="#gestao"><span class="dot"></span>Gestão</a>');
+  app.insertAdjacentHTML('beforeend', secaoHtml(gestao, '', 'restrito', SVG_CADEADO));
+  var secG = document.getElementById('gestao'), gridG = secG.querySelector('.grid'), countG = secG.querySelector('[data-count]');
+
+  function mostrarBloqueio(){
+    countG.textContent = 'restrito';
+    gridG.innerHTML = '<form class="lock-box" id="formGestao" autocomplete="off">' +
+      '<p>Digite a senha da gestão para liberar os acessos.</p>' +
+      '<div class="lock-row"><input type="password" id="senhaGestao" placeholder="Senha" aria-label="Senha da gestão" required>' +
+      '<button type="submit" id="btnGestao">ENTRAR</button></div><div class="lock-msg" id="msgGestao" role="alert"></div></form>';
+    document.getElementById('formGestao').addEventListener('submit', function(e){
+      e.preventDefault();
+      var btn = document.getElementById('btnGestao'), msg = document.getElementById('msgGestao');
+      btn.disabled = true; msg.textContent = '';
+      fetch('/api/gestao', { method:'POST', headers:{'Content-Type':'application/json'}, credentials:'same-origin',
+        body: JSON.stringify({ senha: document.getElementById('senhaGestao').value }) })
+        .then(function(r){ return r.json().catch(function(){ return {}; }); })
+        .then(function(d){
+          btn.disabled = false;
+          if (d && d.ok) mostrarLinks(d.links);
+          else { msg.textContent = 'Senha incorreta.'; document.getElementById('senhaGestao').select(); }
+        })
+        .catch(function(){ btn.disabled = false; msg.textContent = 'Sem conexão. Tente novamente.'; });
+    });
+  }
+  function mostrarLinks(links){
+    countG.textContent = plural(links.length, 'acesso');
+    gridG.innerHTML = links.map(cardLink).join('') + '<button type="button" class="sair-gestao" id="sairGestao">Sair da área de gestão</button>';
+    document.getElementById('sairGestao').addEventListener('click', function(){
+      fetch('/api/gestao', { method:'DELETE', credentials:'same-origin' }).finally(mostrarBloqueio);
+    });
+  }
+  fetch('/api/gestao', { credentials:'same-origin' })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){ if (d && d.ok) mostrarLinks(d.links); else mostrarBloqueio(); })
+    .catch(mostrarBloqueio);
+
+  // Copiar link dos videos
+  var toast = document.getElementById('toast'), tTimer;
+  function avisar(t){ toast.textContent = t; toast.classList.add('show'); clearTimeout(tTimer); tTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1800); }
+  function copiar(texto){
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(texto);
+    return new Promise(function(ok, falha){
+      var ta = document.createElement('textarea'); ta.value = texto; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? ok() : falha(); } catch(e){ falha(); } document.body.removeChild(ta);
+    });
+  }
+  app.addEventListener('click', function(e){
+    var b = e.target.closest('.copiar'); if (!b) return;
+    copiar(b.dataset.url).then(function(){
+      b.classList.add('ok'); b.innerHTML = SVG_OK; avisar('Link copiado');
+      setTimeout(function(){ b.classList.remove('ok'); b.innerHTML = SVG_COPIAR; }, 1600);
+    }, function(){ avisar('Não foi possível copiar'); });
+  });
+
+  // Menu ativo conforme rolagem
   var links = nav.querySelectorAll('a'), porId = {};
   links.forEach(function(a){ porId[a.getAttribute('href').slice(1)] = a; });
   var obs = new IntersectionObserver(function(entries){
     entries.forEach(function(e){
-      if (e.isIntersecting && porId[e.target.id]) {
-        links.forEach(function(x){ x.classList.remove('active'); });
-        porId[e.target.id].classList.add('active');
-      }
+      if (e.isIntersecting && porId[e.target.id]) { links.forEach(function(x){ x.classList.remove('active'); }); porId[e.target.id].classList.add('active'); }
     });
   }, {rootMargin:'-40% 0px -55% 0px'});
   document.querySelectorAll('.section').forEach(function(s){ obs.observe(s); });
@@ -151,13 +263,9 @@
   document.getElementById('busca').addEventListener('input', function(){
     var q = this.value.trim().toLowerCase();
     document.querySelectorAll('.section').forEach(function(sec){
-      var visiveis = 0;
-      sec.querySelectorAll('.card').forEach(function(c){
-        var ok = !q || c.getAttribute('data-busca').indexOf(q) !== -1;
-        c.style.display = ok ? '' : 'none';
-        if (ok) visiveis++;
-      });
-      sec.querySelector('.vazio').hidden = visiveis > 0;
+      var cards = sec.querySelectorAll('.card'), vis = 0;
+      cards.forEach(function(c){ var ok = !q || c.getAttribute('data-busca').indexOf(q) !== -1; c.style.display = ok ? '' : 'none'; if (ok) vis++; });
+      if (cards.length) sec.querySelector('.vazio').hidden = vis > 0;
     });
   });
 })();
