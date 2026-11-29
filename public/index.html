@@ -134,7 +134,7 @@
     app.insertAdjacentHTML('beforeend',
       '<section class="section" id="' + esc(s.id) + '">' +
         '<div class="section-head"><div class="head-row"><span class="petal"></span><h2>' + esc(s.titulo) + '</h2>' +
-        '<span class="count">' + s.links.length + ' acessos</span></div>' +
+        '<span class="count">' + s.links.length + (s.links.length === 1 ? ' acesso' : ' acessos') + '</span></div>' +
         (s.descricao ? '<p class="desc">' + esc(s.descricao) + '</p>' : '') + '</div>' +
         '<div class="grid">' + cards + '</div><div class="vazio" hidden>Nenhum resultado.</div>' +
       '</section>');
