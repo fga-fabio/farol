@@ -5,7 +5,6 @@
 import crypto from 'node:crypto';
 
 const LINKS_GESTAO = [
-  { titulo: 'Bitix', url: 'https://gndi.planium.io/web/login/entrar' },
   { titulo: 'Valorize - Painel', url: 'https://account.trindadetecnologia.com.br/login?signin=7fbff4037ae57fd3f3e83e613740a070' },
   { titulo: 'Vendas V60', url: 'https://1drv.ms/x/c/DE91D351988EE672/Ad6Cf2VBNNhBmBZ9ghOXSLI?e=Gzce98', nota: 'Planilha Excel (OneDrive)' },
   { titulo: 'Extrato Comissão', url: 'https://apuracao-comissao.vercel.app' },

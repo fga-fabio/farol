@@ -14,6 +14,7 @@ window.FAROL_SECOES = [
     links: [
       { titulo: 'Painel', url: 'https://app2.paineldocorretor.com.br/conta/entrar' },
       { titulo: 'Cotador', url: 'https://cotador-hapon.vercel.app/' },
+      { titulo: 'Planium', url: 'https://gndi.planium.io/web/login/entrar' },
     ],
   },
   {
