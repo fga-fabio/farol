@@ -57,6 +57,8 @@
   .linha span{color:var(--ink-soft);}
   .linha b{font-weight:600; text-align:right;}
   .linha.destaque b{color:var(--green); font-size:15px;}
+  .linha.limite b{color:var(--orange); font-size:15px;}
+  .prazo-limite{margin-top:-4px;}
   .janela{font-size:11px; color:var(--ink-soft);}
   .copiar{align-self:flex-end; display:flex; align-items:center; gap:6px; padding:6px 10px; border:none; border-radius:6px; background:transparent;
     color:var(--ink-soft); font-size:11.5px; cursor:pointer; opacity:.75;}
@@ -114,7 +116,7 @@
     <div class="box">
       <b class="t">Como funciona</b>
       <ul>
-        <li>A vigência mais próxima possível é <strong>hoje + 5 dias</strong>.</li>
+        <li>A <strong>data limite de contratação</strong> define a vigência e o vencimento. A vigência mais próxima possível é <strong>hoje + 5 dias</strong>.</li>
         <li><strong>1º boleto:</strong> vence 3 dias após a vigência.</li>
         <li><strong>A partir do 2º boleto:</strong> vence no dia escolhido, conforme a tabela ao lado.</li>
         <li>Caso a vigência escolhida atrase, será ajustada automaticamente de acordo com a data da implantação, podendo alterar o vencimento também.</li>
@@ -123,7 +125,7 @@
     <div class="box">
       <b class="t">Tabela de vencimento</b>
       <table>
-        <thead><tr><th>Vigência entre</th><th>Novo vencimento</th></tr></thead>
+        <thead><tr><th>Data limite de contratação</th><th>Vigência entre</th><th>Novo vencimento</th></tr></thead>
         <tbody id="tabela"></tbody>
       </table>
     </div>
@@ -136,12 +138,12 @@
 (function(){
   // Janelas de vigencia (dia inicial, dia final) e o vencimento correspondente
   var JANELAS = [
-    { de:1,  ate:5,  venc:5 },
-    { de:6,  ate:10, venc:10 },
-    { de:11, ate:15, venc:15 },
-    { de:16, ate:20, venc:20 },
-    { de:21, ate:25, venc:25 },
-    { de:26, ate:31, venc:30 },
+    { contratacao:'26 a 30', de:1,  ate:5,  venc:5 },
+    { contratacao:'01 a 05', de:6,  ate:10, venc:10 },
+    { contratacao:'06 a 10', de:11, ate:15, venc:15 },
+    { contratacao:'11 a 15', de:16, ate:20, venc:20 },
+    { contratacao:'16 a 20', de:21, ate:25, venc:25 },
+    { contratacao:'21 a 26', de:26, ate:31, venc:30 },
   ];
   var PRAZO_VIGENCIA = 5, PRAZO_1BOLETO = 3, TOTAL = 6;
 
@@ -164,7 +166,7 @@
         var fim = new Date(ano, mes, Math.min(j.ate, ultimoDia(ano, mes)));
         if (fim < minimo) continue;
         var vigencia = inicio < minimo ? minimo : inicio;
-        lista.push({ venc:j.venc, vigencia:vigencia, fim:fim, boleto1:somar(vigencia, PRAZO_1BOLETO) });
+        lista.push({ venc:j.venc, vigencia:vigencia, limite:somar(fim, -PRAZO_VIGENCIA), boleto1:somar(vigencia, PRAZO_1BOLETO) });
       }
       mes++; if (mes > 11) { mes = 0; ano++; }
     }
@@ -174,7 +176,14 @@
   var SVG_COPIAR = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
 
   function textoCliente(o){
-    return 'Vigência: ' + dataBR(o.vigencia) + '\n1º boleto: ' + dataBR(o.boleto1) + '\nDemais boletos: todo dia ' + pad(o.venc);
+    return 'Contratação até: ' + dataBR(o.limite) + '\nVigência: ' + dataBR(o.vigencia) + '\n1º boleto: ' + dataBR(o.boleto1) + '\nDemais boletos: todo dia ' + pad(o.venc);
+  }
+
+  function quandoLimite(limite){
+    var base = $('dataBase').value ? new Date($('dataBase').value + 'T00:00:00') : hoje();
+    var dias = Math.round((limite - base) / 86400000);
+    if (dias <= 0) return 'contratar hoje';
+    return 'faltam ' + dias + (dias === 1 ? ' dia' : ' dias') + ' para contratar';
   }
 
   function render(){
@@ -182,13 +191,14 @@
     var r = calcular(base);
     $('resumo').innerHTML = 'Base <b>' + dataBR(base) + '</b> · vigência mínima (D+5): <b>' + dataBR(r.minimo) + '</b>';
     $('opcoes').innerHTML = r.lista.map(function(o, i){
-      var unica = o.vigencia.getTime() === o.fim.getTime();
       return '<article class="opcao' + (i === 0 ? ' primeira' : '') + '" style="animation-delay:' + (i * 0.04) + 's">' +
         '<div class="op-head"><span class="op-num">Opção ' + (i + 1) + '</span>' + (i === 0 ? '<span class="selo">Mais rápida</span>' : '') + '</div>' +
         '<div class="venc"><span class="dia">Dia ' + pad(o.venc) + '</span><span class="rot">vencimento a partir do 2º boleto</span></div>' +
         '<div class="linhas">' +
+          '<div class="linha limite"><span>Data limite de contratação</span><b>' + dataBR(o.limite) + '</b></div>' +
+          '<div class="janela prazo-limite">' + quandoLimite(o.limite) + '</div>' +
           '<div class="linha destaque"><span>Vigência</span><b>' + dataBR(o.vigencia) + '</b></div>' +
-          '<div class="janela">' + semana[o.vigencia.getDay()] + (unica ? ' · última data desta faixa' : ' · pode escolher até ' + dataBR(o.fim)) + '</div>' +
+          '<div class="janela">' + semana[o.vigencia.getDay()] + '</div>' +
           '<div class="linha"><span>1º boleto</span><b>' + dataBR(o.boleto1) + '</b></div>' +
         '</div>' +
         '<button type="button" class="copiar" data-texto="' + textoCliente(o).replace(/"/g, '&quot;') + '" aria-label="Copiar dados da opção ' + (i + 1) + '">' + SVG_COPIAR + 'Copiar</button>' +
@@ -197,7 +207,7 @@
   }
 
   $('tabela').innerHTML = JANELAS.map(function(j){
-    return '<tr><td>' + pad(j.de) + ' a ' + pad(j.ate) + '</td><td>Dia ' + pad(j.venc) + '</td></tr>';
+    return '<tr><td>' + j.contratacao + '</td><td>' + pad(j.de) + ' a ' + pad(j.ate) + '</td><td>Dia ' + pad(j.venc) + '</td></tr>';
   }).join('');
 
   $('dataBase').value = isoLocal(hoje());
