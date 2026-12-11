@@ -5,11 +5,11 @@
 import crypto from 'node:crypto';
 
 const LINKS_GESTAO = [
-  { titulo: 'Mapa de tarefas', url: 'https://claude.ai/artifact/SfPAqyojXvUP8fsbWbMLma', nota: 'Atualizado nos dias úteis (login do Claude)' },
   { titulo: 'Valorize - Painel', url: 'https://account.trindadetecnologia.com.br/login?signin=7fbff4037ae57fd3f3e83e613740a070' },
   { titulo: 'Vendas V60', url: 'https://1drv.ms/x/c/DE91D351988EE672/Ad6Cf2VBNNhBmBZ9ghOXSLI?e=Gzce98', nota: 'Planilha Excel (OneDrive)' },
   { titulo: 'Extrato Comissão', url: 'https://apuracao-comissao.vercel.app' },
   { titulo: 'Livro Contábil', url: 'https://1drv.ms/u/c/de91d351988ee672/IQDDqdncwaNPR75EZrwZLyFJAZIaiz0u9_Ep7NsSspuyGII?e=N01AvJ', nota: 'Arquivo no OneDrive' },
+  { titulo: 'Mapa de tarefas', url: 'https://claude.ai/artifact/SfPAqyojXvUP8fsbWbMLma', nota: 'Atualizado nos dias úteis (login do Claude)' },
 ];
 
 const HASH_PADRAO = '1a0fe4a3950dd2c448259254bfa7dae7da1c28c0865978bd4bbc9a21e0c6a99f';
